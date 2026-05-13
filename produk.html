@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Produk Pakan Ternak TEFA Politeknik Negeri Jember - Kualitas terbaik dengan nutrisi lengkap.">
+    <title>Produk Kami - TEFA Pakan Ternak POLIJE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======== NAVBAR ======== -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/UPA LOGO.png" alt="Logo TEFA" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#tentang" class="nav-link">Tentang Kami</a>
+                <a href="produk.html" class="nav-link active">Produk Kami</a>
+                <a href="hewan.html" class="nav-link">Hewan Ternak</a>
+                <a href="index.html#layanan" class="nav-link">Layanan</a>
+                <a href="eduwisata.html" class="nav-link nav-cta-btn"><i class="fas fa-ticket"></i> Eduwisata</a>
+                <div class="user-nav-bar"><a href="login.php" class="user-nav-btn user-nav-login" style="padding: 6px 18px; border-radius: 9999px; background: linear-gradient(135deg, #0e9f8e, #2bb89e); color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; box-shadow:0 2px 10px rgba(14,159,142,0.3);"><i class="fas fa-sign-in-alt"></i> Login</a></div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======== PAGE HEADER ======== -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <div class="page-header-content" data-aos="fade-up">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Produk Kami</span>
+                </div>
+                <h1>Produk <span>Pakan Ternak</span></h1>
+                <p>Berbagai produk pakan ternak berkualitas tinggi dengan kandungan nutrisi lengkap untuk mendukung pertumbuhan optimal hewan ternak Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FILTER TABS ======== -->
+    <section class="product-section">
+        <div class="container">
+            <div class="filter-tabs" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Semua Produk</button>
+                <button class="filter-btn" data-filter="sapi">Pakan Sapi</button>
+                <button class="filter-btn" data-filter="kambing">Pakan Kambing</button>
+                <button class="filter-btn" data-filter="domba">Pakan Domba</button>
+                <button class="filter-btn" data-filter="konsentrat">Konsentrat</button>
+                <button class="filter-btn filter-btn-custom" onclick="document.getElementById('custom-feed').scrollIntoView({behavior:'smooth'})"><i class="fas fa-magic"></i> Pakan Custom</button>
+            </div>
+
+            <div class="product-grid">
+
+                <!-- PRODUK 1 -->
+                <div class="product-card" data-category="sapi konsentrat" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Konsentrat Sapi Perah" onerror="this.src='images/update gambar pakan1.png'">
+                        <div class="product-badge">Best Seller</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Sapi</div>
+                        <h3>Konsentrat Sapi Perah Premium</h3>
+                        <p class="product-desc">Pakan konsentrat khusus sapi perah dengan formula premium untuk meningkatkan produksi susu dan menjaga kesehatan ternak. Harga Rp4.500/kg.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>18 - 20</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>3 - 5</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>8 - 12</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>Abu</td><td>Max. 10</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>65 - 70</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.8 - 1.2</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.5 - 0.8</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 50 kg/karung</div>
+                            <a href="pesan.html?produk=Konsentrat+Sapi+Perah+Premium" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUK 2 -->
+                <div class="product-card" data-category="sapi" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Pakan Penggemukan Sapi" onerror="this.src='images/update gambar pakan1.png'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Sapi</div>
+                        <h3>Pakan Penggemukan Sapi Potong</h3>
+                        <p class="product-desc">Formula khusus untuk program penggemukan sapi potong. Meningkatkan pertambahan bobot badan harian secara optimal. Harga Rp3.500/kg.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>14 - 16</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>4 - 6</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>10 - 15</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>Abu</td><td>Max. 10</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>70 - 75</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.5 - 1.0</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.4 - 0.6</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 50 kg/karung</div>
+                            <a href="pesan.html?produk=Pakan+Penggemukan+Sapi+Potong" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUK 3 -->
+                <div class="product-card" data-category="kambing konsentrat" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Konsentrat Kambing" onerror="this.src='images/update gambar pakan1.png'">
+                        <div class="product-badge new">Baru</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Kambing</div>
+                        <h3>Konsentrat Kambing Etawa</h3>
+                        <p class="product-desc">Pakan konsentrat khusus kambing perah Etawa untuk meningkatkan produksi susu kambing berkualitas tinggi.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>16 - 18</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>3 - 5</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>10 - 14</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>Abu</td><td>Max. 10</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>62 - 68</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.7 - 1.0</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.4 - 0.6</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 30 kg/karung</div>
+                            <a href="pesan.html?produk=Konsentrat+Kambing+Etawa" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUK 4 -->
+                <div class="product-card" data-category="kambing" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Pakan Kambing Potong" onerror="this.src='images/update gambar pakan1.png'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Kambing</div>
+                        <h3>Pakan Kambing Potong</h3>
+                        <p class="product-desc">Formula penggemukan kambing potong untuk mencapai bobot ideal dengan kualitas daging terbaik.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>14 - 16</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>3 - 5</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>12 - 16</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>60 - 65</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.5 - 0.8</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.3 - 0.5</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 30 kg/karung</div>
+                            <a href="pesan.html?produk=Pakan+Kambing+Potong" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUK 5 -->
+                <div class="product-card" data-category="domba konsentrat" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Konsentrat Domba" onerror="this.src='images/update gambar pakan1.png'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Domba</div>
+                        <h3>Konsentrat Domba Premium</h3>
+                        <p class="product-desc">Pakan konsentrat domba dengan protein tinggi untuk mendukung pertumbuhan optimal dan kualitas terbaik.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>16 - 18</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>3 - 4</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>10 - 14</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>60 - 68</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.6 - 0.9</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.4 - 0.6</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 30 kg/karung</div>
+                            <a href="pesan.html?produk=Konsentrat+Domba+Premium" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUK 6 -->
+                <div class="product-card" data-category="domba" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="images/update gambar pakan1.png" alt="Pakan Domba Penggemukan" onerror="this.src='images/update gambar pakan1.png'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-tag">Pakan Domba</div>
+                        <h3>Pakan Domba Penggemukan</h3>
+                        <p class="product-desc">Formula penggemukan domba untuk persiapan Qurban dan Aqiqah dengan pertambahan bobot badan maksimal.</p>
+                        <div class="nutrition-toggle" onclick="toggleNutrition(this)">
+                            <span><i class="fas fa-table"></i> Lihat Tabel Nutrisi</span>
+                            <i class="fas fa-chevron-down toggle-arrow"></i>
+                        </div>
+                        <div class="nutrition-table-wrap">
+                            <table class="nutrition-table">
+                                <thead><tr><th>Kandungan Nutrisi</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Protein Kasar</td><td>14 - 16</td><td>%</td></tr>
+                                    <tr><td>Lemak Kasar</td><td>3 - 5</td><td>%</td></tr>
+                                    <tr><td>Serat Kasar</td><td>12 - 16</td><td>%</td></tr>
+                                    <tr><td>Kadar Air</td><td>Max. 14</td><td>%</td></tr>
+                                    <tr><td>TDN</td><td>62 - 68</td><td>%</td></tr>
+                                    <tr><td>Kalsium (Ca)</td><td>0.5 - 0.8</td><td>%</td></tr>
+                                    <tr><td>Fosfor (P)</td><td>0.3 - 0.5</td><td>%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-weight"><i class="fas fa-weight-hanging"></i> 30 kg/karung</div>
+                            <a href="pesan.html?produk=Pakan+Domba+Penggemukan" class="btn btn-sm btn-primary"><span>Pesan</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== PAKAN CUSTOM SECTION ======== -->
+    <section class="custom-feed-section" id="custom-feed">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Layanan Eksklusif</span>
+                <h2 class="section-title">Pakan <span>Custom</span></h2>
+                <p class="section-sub">Pesan pakan ternak sesuai kebutuhan spesifik hewan Anda. Tim ahli kami akan memformulasikan pakan terbaik untuk tujuan Anda.</p>
+            </div>
+
+            <div class="custom-feed-wrapper">
+                <!-- Left: Info Cards -->
+                <div class="custom-feed-info" data-aos="fade-right">
+                    <div class="custom-info-card">
+                        <div class="custom-info-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Bagaimana Cara Kerjanya?</h3>
+                        <div class="custom-steps">
+                            <div class="custom-step">
+                                <div class="custom-step-num">1</div>
+                                <div>
+                                    <strong>Pilih Kebutuhan</strong>
+                                    <p>Tentukan jenis ternak dan tujuan pakan yang Anda inginkan</p>
+                                </div>
+                            </div>
+                            <div class="custom-step">
+                                <div class="custom-step-num">2</div>
+                                <div>
+                                    <strong>Konsultasi Tim Ahli</strong>
+                                    <p>Tim nutrisionis kami akan merancang formula terbaik</p>
+                                </div>
+                            </div>
+                            <div class="custom-step">
+                                <div class="custom-step-num">3</div>
+                                <div>
+                                    <strong>Produksi & Kirim</strong>
+                                    <p>Pakan diproduksi khusus dan dikirim ke lokasi Anda</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tujuan Pakan Info Cards -->
+                    <div class="custom-objectives" id="customObjectivesInfo">
+                        <div class="objective-info-card active" data-obj="penggemukan">
+                            <div class="obj-icon"><i class="fas fa-weight-hanging"></i></div>
+                            <div>
+                                <h4>Pakan Penggemukan</h4>
+                                <p>Formula tinggi energi & protein untuk meningkatkan bobot badan harian. Cocok untuk program penggemukan sapi potong, kambing, dan domba.</p>
+                                <div class="obj-tags">
+                                    <span>Protein Tinggi</span>
+                                    <span>TDN Tinggi</span>
+                                    <span>Energi Ekstra</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="objective-info-card" data-obj="kesehatan">
+                            <div class="obj-icon"><i class="fas fa-heart-pulse"></i></div>
+                            <div>
+                                <h4>Pakan Kesehatan</h4>
+                                <p>Formula dengan probiotik dan vitamin lengkap untuk menjaga daya tahan tubuh, mencegah penyakit, dan memulihkan ternak yang sakit.</p>
+                                <div class="obj-tags">
+                                    <span>Probiotik</span>
+                                    <span>Vitamin Lengkap</span>
+                                    <span>Imunitas</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="objective-info-card" data-obj="laktasi">
+                            <div class="obj-icon"><i class="fas fa-glass-water"></i></div>
+                            <div>
+                                <h4>Pakan Laktasi</h4>
+                                <p>Formula khusus untuk meningkatkan produksi dan kualitas susu. Kaya kalsium, fosfor, dan protein tinggi untuk sapi/kambing perah.</p>
+                                <div class="obj-tags">
+                                    <span>Kalsium Tinggi</span>
+                                    <span>Protein Premium</span>
+                                    <span>Produksi Susu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="objective-info-card" data-obj="pertumbuhan">
+                            <div class="obj-icon"><i class="fas fa-seedling"></i></div>
+                            <div>
+                                <h4>Pakan Pertumbuhan</h4>
+                                <p>Formula untuk anakan/pedet agar tumbuh optimal. Nutrisi seimbang dengan mineral lengkap untuk perkembangan tulang dan otot.</p>
+                                <div class="obj-tags">
+                                    <span>Mineral Lengkap</span>
+                                    <span>Pertumbuhan Tulang</span>
+                                    <span>Nutrisi Seimbang</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="objective-info-card" data-obj="reproduksi">
+                            <div class="obj-icon"><i class="fas fa-venus-mars"></i></div>
+                            <div>
+                                <h4>Pakan Reproduksi</h4>
+                                <p>Formula untuk mendukung kesuburan dan kebuntingan ternak. Mengandung vitamin E, selenium, dan mineral khusus reproduksi.</p>
+                                <div class="obj-tags">
+                                    <span>Vitamin E</span>
+                                    <span>Selenium</span>
+                                    <span>Kesuburan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Custom Feed Form -->
+                <div class="custom-feed-form-area" data-aos="fade-left">
+                    <div class="custom-form-card">
+                        <div class="custom-form-header">
+                            <div class="custom-form-badge"><i class="fas fa-magic"></i></div>
+                            <h2>Buat Pakan Custom Anda</h2>
+                            <p>Sesuaikan formula pakan sesuai kebutuhan ternak</p>
+                        </div>
+
+                        <form class="custom-feed-form" id="customFeedForm">
+                            <!-- Jenis Ternak -->
+                            <div class="form-group">
+                                <label for="cf-ternak"><i class="fas fa-paw"></i> Jenis Ternak</label>
+                                <div class="radio-card-group" id="cfTernakGroup">
+                                    <label class="radio-card">
+                                        <input type="radio" name="cf_ternak" value="Sapi" required>
+                                        <div class="radio-card-content">
+                                            <i class="fas fa-cow"></i>
+                                            <span>Sapi</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="cf_ternak" value="Kambing">
+                                        <div class="radio-card-content">
+                                            <i class="fas fa-hippo"></i>
+                                            <span>Kambing</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="cf_ternak" value="Domba">
+                                        <div class="radio-card-content">
+                                            <i class="fas fa-horse"></i>
+                                            <span>Domba</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="cf_ternak" value="Unggas">
+                                        <div class="radio-card-content">
+                                            <i class="fas fa-dove"></i>
+                                            <span>Unggas</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="cf_ternak" value="Lainnya">
+                                        <div class="radio-card-content">
+                                            <i class="fas fa-ellipsis-h"></i>
+                                            <span>Lainnya</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Tujuan Pakan -->
+                            <div class="form-group">
+                                <label><i class="fas fa-bullseye"></i> Tujuan Pakan</label>
+                                <div class="objective-select-group" id="cfObjectiveGroup">
+                                    <label class="objective-select">
+                                        <input type="radio" name="cf_tujuan" value="Penggemukan" required>
+                                        <div class="objective-content">
+                                            <i class="fas fa-weight-hanging"></i>
+                                            <strong>Penggemukan</strong>
+                                            <small>Menambah bobot badan</small>
+                                        </div>
+                                    </label>
+                                    <label class="objective-select">
+                                        <input type="radio" name="cf_tujuan" value="Kesehatan">
+                                        <div class="objective-content">
+                                            <i class="fas fa-heart-pulse"></i>
+                                            <strong>Kesehatan</strong>
+                                            <small>Menjaga daya tahan</small>
+                                        </div>
+                                    </label>
+                                    <label class="objective-select">
+                                        <input type="radio" name="cf_tujuan" value="Laktasi">
+                                        <div class="objective-content">
+                                            <i class="fas fa-glass-water"></i>
+                                            <strong>Laktasi</strong>
+                                            <small>Produksi susu</small>
+                                        </div>
+                                    </label>
+                                    <label class="objective-select">
+                                        <input type="radio" name="cf_tujuan" value="Pertumbuhan">
+                                        <div class="objective-content">
+                                            <i class="fas fa-seedling"></i>
+                                            <strong>Pertumbuhan</strong>
+                                            <small>Untuk anakan/pedet</small>
+                                        </div>
+                                    </label>
+                                    <label class="objective-select">
+                                        <input type="radio" name="cf_tujuan" value="Reproduksi">
+                                        <div class="objective-content">
+                                            <i class="fas fa-venus-mars"></i>
+                                            <strong>Reproduksi</strong>
+                                            <small>Kesuburan ternak</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Bentuk Fisik -->
+                            <div class="form-group">
+                                <label for="cf-bentuk"><i class="fas fa-cubes"></i> Bentuk Fisik Pakan</label>
+                                <select id="cf-bentuk" name="cf_bentuk" required>
+                                    <option value="" selected>-- Pilih Bentuk Fisik --</option>
+                                    <option value="Pellet">Pellet — Padat berbentuk silinder</option>
+                                    <option value="Crumble">Crumble — Butiran kasar</option>
+                                    <option value="Fine Crumble">Fine Crumble — Butiran halus</option>
+                                    <option value="Tepung (Mash)">Tepung (Mash) — Serbuk halus</option>
+                                    <option value="Sesuai Rekomendasi">Sesuai Rekomendasi Tim Ahli</option>
+                                </select>
+                            </div>
+
+                            <!-- Data Pelanggan -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cf-nama"><i class="fas fa-user"></i> Nama Lengkap</label>
+                                    <input type="text" id="cf-nama" name="cf_nama" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cf-telepon"><i class="fas fa-phone"></i> No. WhatsApp</label>
+                                    <input type="tel" id="cf-telepon" name="cf_telepon" placeholder="08xxxxxxxxxx" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cf-jumlah"><i class="fas fa-sort-numeric-up"></i> Jumlah (kg)</label>
+                                    <input type="number" id="cf-jumlah" name="cf_jumlah" placeholder="Minimal 50 kg" min="50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cf-jumlah-ternak"><i class="fas fa-hashtag"></i> Jumlah Ternak</label>
+                                    <input type="number" id="cf-jumlah-ternak" name="cf_jumlah_ternak" placeholder="Berapa ekor?" min="1">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cf-alamat"><i class="fas fa-map-marker-alt"></i> Alamat Pengiriman</label>
+                                <input type="text" id="cf-alamat" name="cf_alamat" placeholder="Alamat lengkap pengiriman" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cf-catatan"><i class="fas fa-comment-dots"></i> Catatan Khusus (Opsional)</label>
+                                <textarea id="cf-catatan" name="cf_catatan" rows="4" placeholder="Jelaskan kebutuhan spesifik Anda, misalnya: kondisi ternak, usia ternak, masalah kesehatan yang sedang dialami, target bobot, dll."></textarea>
+                            </div>
+
+                            <!-- Summary Preview -->
+                            <div class="custom-summary" id="customSummary" style="display:none;">
+                                <h4><i class="fas fa-clipboard-list"></i> Ringkasan Pesanan</h4>
+                                <div class="summary-content" id="summaryContent"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit btn-wa-submit" id="customFeedSubmitBtn">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Kirim Pesanan Custom via WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="footer" id="kontak">
+        <div class="footer-wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,50 1440,60 L1440,0 L0,0 Z" fill="currentColor"></path></svg></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                        <span>TEFA</span>
+                    </div>
+                    <p>TEFA Pakan Ternak Politeknik Negeri Jember — Membangun pertanian berkelanjutan untuk masa depan yang lebih baik.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/6285274715625" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="index.html#tentang">Tentang Kami</a></li>
+                        <li><a href="produk.html">Produk Kami</a></li>
+                        <li><a href="hewan.html">Hewan Ternak</a></li>
+                        <li><a href="index.html#layanan">Layanan</a></li>
+                        <li><a href="eduwisata.html">Eduwisata</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak Kami</h4>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Politeknik Negeri Jember, Jl. Mastrip, Jember</span></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp"></i><span><a href="https://wa.me/6285274715625" target="_blank" style="color:inherit;">0852-7471-5625</a></span></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>info@polije.ac.id</span></div>
+                </div>
+                <div class="footer-map">
+                    <h4>Lokasi Kami</h4>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.3!2d113.72!3d-8.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695b617d91f13%3A0x4027a6032f3c2e0!2sPoliteknik%20Negeri%20Jember!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="200" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 TEFA Pakan Ternak — Politeknik Negeri Jember. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

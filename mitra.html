@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pendaftaran Mitra TEFA Pakan Ternak Politeknik Negeri Jember - Gabung menjadi mitra produksi atau mitra budidaya.">
+    <title>Pendaftaran Mitra - TEFA Pakan Ternak POLIJE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======== NAVBAR ======== -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo-tefa.png" alt="Logo TEFA" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#tentang" class="nav-link">Tentang Kami</a>
+                <a href="produk.html" class="nav-link">Produk Kami</a>
+                <a href="hewan.html" class="nav-link">Hewan Ternak</a>
+                <a href="index.html#layanan" class="nav-link">Layanan</a>
+                <a href="eduwisata.html" class="nav-link nav-cta-btn"><i class="fas fa-ticket"></i> Eduwisata</a>
+                <div class="user-nav-bar"><a href="login.php" class="user-nav-btn user-nav-login" style="padding: 6px 18px; border-radius: 9999px; background: linear-gradient(135deg, #0e9f8e, #2bb89e); color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; box-shadow:0 2px 10px rgba(14,159,142,0.3);"><i class="fas fa-sign-in-alt"></i> Login</a></div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======== PAGE HEADER ======== -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <div class="page-header-content" data-aos="fade-up">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Pendaftaran Mitra</span>
+                </div>
+                <h1>Pendaftaran <span>Mitra</span></h1>
+                <p>Bergabunglah bersama TEFA Pakan Ternak sebagai mitra produksi atau mitra budidaya. Isi formulir di bawah dan tim kami akan menghubungi Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FORM PENDAFTARAN MITRA ======== -->
+    <section class="order-section">
+        <div class="container">
+            <div class="order-wrapper">
+
+                <!-- Form Area -->
+                <div class="order-form-area" data-aos="fade-up">
+                    <div class="order-card">
+                        <div class="order-card-header">
+                            <div class="order-icon"><i class="fas fa-handshake"></i></div>
+                            <h2>Formulir Pendaftaran Mitra</h2>
+                            <p>Lengkapi data diri dan informasi usaha Anda</p>
+                        </div>
+
+                        <form class="order-form" id="mitraForm">
+                            <!-- Jenis Kemitraan -->
+                            <div class="form-group">
+                                <label for="mitra-jenis"><i class="fas fa-tags"></i> Jenis Kemitraan</label>
+                                <select id="mitra-jenis" name="jenis" required>
+                                    <option value="" selected>-- Pilih Jenis Kemitraan --</option>
+                                    <option value="Mitra Produksi">Mitra Produksi — Kemitraan dalam produksi pakan ternak</option>
+                                    <option value="Mitra Budidaya">Mitra Budidaya — Kemitraan dalam budidaya ternak</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mitra-nama"><i class="fas fa-user"></i> Nama Lengkap</label>
+                                    <input type="text" id="mitra-nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mitra-telepon"><i class="fas fa-phone"></i> No. WhatsApp</label>
+                                    <input type="tel" id="mitra-telepon" name="telepon" placeholder="08xxxxxxxxxx" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mitra-email"><i class="fas fa-envelope"></i> Email (Opsional)</label>
+                                    <input type="email" id="mitra-email" name="email" placeholder="contoh@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mitra-nik"><i class="fas fa-id-card"></i> NIK / No. KTP</label>
+                                    <input type="text" id="mitra-nik" name="nik" placeholder="Nomor Induk Kependudukan" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mitra-alamat"><i class="fas fa-map-marker-alt"></i> Alamat Lengkap</label>
+                                <input type="text" id="mitra-alamat" name="alamat" placeholder="Alamat lengkap domisili / lokasi usaha" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mitra-usaha"><i class="fas fa-building"></i> Nama Usaha / Peternakan</label>
+                                    <input type="text" id="mitra-usaha" name="usaha" placeholder="Nama peternakan / usaha Anda" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mitra-asal"><i class="fas fa-globe"></i> Kota / Kabupaten Asal</label>
+                                    <input type="text" id="mitra-asal" name="asal" placeholder="Contoh: Jember, Lumajang" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mitra-ternak"><i class="fas fa-paw"></i> Jenis Ternak yang Dipelihara</label>
+                                    <select id="mitra-ternak" name="ternak" required>
+                                        <option value="">-- Pilih Jenis Ternak --</option>
+                                        <option value="Sapi Perah">Sapi Perah</option>
+                                        <option value="Sapi Potong">Sapi Potong</option>
+                                        <option value="Kambing">Kambing</option>
+                                        <option value="Domba">Domba</option>
+                                        <option value="Unggas">Unggas</option>
+                                        <option value="Campuran">Campuran (Beberapa Jenis)</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mitra-jumlah"><i class="fas fa-sort-numeric-up"></i> Jumlah Ternak (ekor)</label>
+                                    <input type="number" id="mitra-jumlah" name="jumlah_ternak" placeholder="Berapa ekor ternak?" min="1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mitra-pengalaman"><i class="fas fa-clock"></i> Lama Pengalaman Beternak</label>
+                                <select id="mitra-pengalaman" name="pengalaman" required>
+                                    <option value="">-- Pilih Pengalaman --</option>
+                                    <option value="Belum ada pengalaman">Belum ada pengalaman (Pemula)</option>
+                                    <option value="1-2 tahun">1 - 2 tahun</option>
+                                    <option value="3-5 tahun">3 - 5 tahun</option>
+                                    <option value="5-10 tahun">5 - 10 tahun</option>
+                                    <option value="Lebih dari 10 tahun">Lebih dari 10 tahun</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mitra-motivasi"><i class="fas fa-comment-dots"></i> Motivasi / Alasan Bergabung</label>
+                                <textarea id="mitra-motivasi" name="motivasi" rows="4" placeholder="Ceritakan motivasi Anda untuk bergabung sebagai mitra TEFA, tujuan kemitraan, dan harapan Anda..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit btn-wa-submit" id="mitraSubmitBtn">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Daftar Mitra via WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sidebar Info -->
+                <div class="order-sidebar" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-info-circle"></i> Tentang Kemitraan</h3>
+                        <div class="step-list">
+                            <div class="step-item">
+                                <div class="step-num"><i class="fas fa-industry" style="font-size:0.7rem"></i></div>
+                                <div><strong>Mitra Produksi</strong><p>Bermitra dalam proses produksi pakan ternak. Anda menyediakan bahan baku atau membantu distribusi produk Super Feed.</p></div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num"><i class="fas fa-hands-helping" style="font-size:0.7rem"></i></div>
+                                <div><strong>Mitra Budidaya</strong><p>Bermitra dalam program budidaya ternak dengan pendampingan ahli dan akses pakan berkualitas dari TEFA.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-gift"></i> Keuntungan Mitra</h3>
+                        <div class="step-list">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div><strong>Harga Khusus</strong><p>Dapatkan harga spesial untuk semua produk pakan</p></div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div><strong>Pendampingan Ahli</strong><p>Bimbingan langsung dari tim nutrisionis berpengalaman</p></div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div><strong>Akses Pakan Custom</strong><p>Prioritas pemesanan pakan custom formula</p></div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div><strong>Jaringan Peternakan</strong><p>Tergabung dalam jejaring kemitraan peternakan POLIJE</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card wa-card">
+                        <div class="wa-icon-big"><i class="fab fa-whatsapp"></i></div>
+                        <h3>Tanya Informasi Mitra</h3>
+                        <p>Ada pertanyaan? Hubungi admin langsung:</p>
+                        <a href="https://wa.me/6285274715625" target="_blank" class="btn btn-wa-direct">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>0852-7471-5625</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="footer" id="kontak">
+        <div class="footer-wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,50 1440,60 L1440,0 L0,0 Z" fill="currentColor"></path></svg></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                        <span>TEFA</span>
+                    </div>
+                    <p>TEFA Pakan Ternak Politeknik Negeri Jember — Membangun pertanian berkelanjutan untuk masa depan yang lebih baik.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/6285274715625" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="index.html#tentang">Tentang Kami</a></li>
+                        <li><a href="produk.html">Produk Kami</a></li>
+                        <li><a href="hewan.html">Hewan Ternak</a></li>
+                        <li><a href="index.html#layanan">Layanan</a></li>
+                        <li><a href="eduwisata.html">Eduwisata</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak Kami</h4>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Politeknik Negeri Jember, Jl. Mastrip, Jember</span></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp"></i><span><a href="https://wa.me/6285274715625" target="_blank" style="color:inherit;">0852-7471-5625</a></span></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>info@polije.ac.id</span></div>
+                </div>
+                <div class="footer-map">
+                    <h4>Lokasi Kami</h4>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.3!2d113.72!3d-8.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695b617d91f13%3A0x4027a6032f3c2e0!2sPoliteknik%20Negeri%20Jember!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="200" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 TEFA Pakan Ternak — Politeknik Negeri Jember. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

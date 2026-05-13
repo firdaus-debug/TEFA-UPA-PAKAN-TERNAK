@@ -1,0 +1,31 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment & Config sensitif
+.env
+*.env.local
+
+# Cache & Logs
+*.log
+cache/
+logs/
+tmp/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Upload folder (opsional, hapus jika ingin include)
+# uploads/
+
+# Database backup (jangan upload!)
+*.sql
+*.sql.gz

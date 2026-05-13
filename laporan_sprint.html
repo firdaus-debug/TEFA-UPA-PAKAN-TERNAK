@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagan Alur Design Sprint - TEFA UPA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --teal:      #0d9488; --teal-l: #14b8a6; --teal-bg: #ccfbf1;
+            --violet:    #7c3aed; --violet-l: #a78bfa; --violet-bg: #ede9fe;
+            --amber:     #d97706; --amber-l: #fbbf24; --amber-bg: #fef3c7;
+            --rose:      #e11d48; --rose-l:  #fb7185; --rose-bg:  #ffe4e6;
+            --indigo:    #4f46e5; --indigo-l:#818cf8; --indigo-bg:#e0e7ff;
+            --emerald:   #059669; --emerald-l:#34d399; --emerald-bg:#d1fae5;
+            --sky:       #0284c7; --sky-l:   #38bdf8; --sky-bg:   #e0f2fe;
+
+            --bg:    #f0f4f8;
+            --white: #ffffff;
+            --text-1: #0f172a;
+            --text-2: #475569;
+            --text-3: #94a3b8;
+            --radius: 16px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-1);
+            margin: 0;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: all 0.2s;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-image { background: linear-gradient(135deg, var(--teal), var(--teal-l)); }
+        .btn-pdf { background: linear-gradient(135deg, var(--rose), var(--rose-l)); }
+
+        /* Report Paper */
+        .report-wrapper {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header Title */
+        .header-title {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        .header-title h1 {
+            color: var(--text-1);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            color: var(--text-2);
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Flowchart Area */
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        /* Arrows */
+        .flow-arrow {
+            width: 3px;
+            height: 35px;
+            background: #cbd5e1;
+            position: relative;
+            z-index: 1;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: -6px;
+            border-width: 8px 7px 0;
+            border-style: solid;
+            border-color: #cbd5e1 transparent transparent transparent;
+        }
+
+        /* Nodes */
+        .flow-node {
+            background: var(--white);
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 16px 20px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+
+        .flow-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Icon styling */
+        .fn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        /* Content styling */
+        .fn-content { flex: 1; }
+        .fn-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+            color: var(--text-1);
+        }
+        .fn-sub {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .fn-desc {
+            font-size: 0.85rem;
+            color: var(--text-2);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Colors for different steps */
+        .node-1 { border-color: var(--indigo-l); }
+        .node-1 .fn-icon { background: var(--indigo-bg); color: var(--indigo); }
+        .node-1 .fn-sub { color: var(--indigo); }
+
+        .node-2 { border-color: var(--rose-l); }
+        .node-2 .fn-icon { background: var(--rose-bg); color: var(--rose); }
+        .node-2 .fn-sub { color: var(--rose); }
+
+        .node-3 { border-color: var(--amber-l); }
+        .node-3 .fn-icon { background: var(--amber-bg); color: var(--amber); }
+        .node-3 .fn-sub { color: var(--amber); }
+
+        .node-4 { border-color: var(--teal-l); }
+        .node-4 .fn-icon { background: var(--teal-bg); color: var(--teal); }
+        .node-4 .fn-sub { color: var(--teal); }
+
+        .node-5 { border-color: var(--sky-l); }
+        .node-5 .fn-icon { background: var(--sky-bg); color: var(--sky); }
+        .node-5 .fn-sub { color: var(--sky); }
+
+        .node-6 { border-color: var(--emerald-l); }
+        .node-6 .fn-icon { background: var(--emerald-bg); color: var(--emerald); }
+        .node-6 .fn-sub { color: var(--emerald); }
+
+        .node-7 { border-color: var(--violet-l); }
+        .node-7 .fn-icon { background: var(--violet-bg); color: var(--violet); }
+        .node-7 .fn-sub { color: var(--violet); }
+
+        /* Start / End Nodes */
+        .flow-pill {
+            background: var(--text-1);
+            color: #fff;
+            padding: 10px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .report-wrapper { padding: 20px; }
+            .flow-node { padding: 14px 16px; gap: 12px; }
+            .fn-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+        }
+    </style>
+    <!-- html2pdf for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- html2canvas for Image export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Action Buttons (Hidden when printing/exporting) -->
+        <div class="btn-group" id="action-buttons" data-html2canvas-ignore="true">
+            <button class="btn btn-image" onclick="exportImage()">
+                <i class="fa-solid fa-image"></i> Unduh Gambar
+            </button>
+            <button class="btn btn-pdf" onclick="exportPDF()">
+                <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+            </button>
+        </div>
+
+        <div class="report-wrapper" id="report-content">
+            
+            <div class="header-title">
+                <h1>Bagan Alur Design Sprint</h1>
+                <p>Pengembangan Perangkat Lunak TEFA UPA</p>
+            </div>
+
+            <div class="flowchart-container">
+                
+                <!-- START -->
+                <div class="flow-pill">Mulai</div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 1 -->
+                <div class="flow-node node-1">
+                    <div class="fn-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 1</span>
+                        <h3 class="fn-title">Memahami Masalah (Understand)</h3>
+                        <p class="fn-desc">Menggali kebutuhan dan masalah pengguna</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 2 -->
+                <div class="flow-node node-2">
+                    <div class="fn-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 2</span>
+                        <h3 class="fn-title">Menentukan Fokus (Define)</h3>
+                        <p class="fn-desc">Menentukan masalah utama yang akan diselesaikan</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 3 -->
+                <div class="flow-node node-3">
+                    <div class="fn-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 3</span>
+                        <h3 class="fn-title">Ide Solusi (Sketch)</h3>
+                        <p class="fn-desc">Menghasilkan ide dan rancangan solusi</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 4 -->
+                <div class="flow-node node-4">
+                    <div class="fn-icon"><i class="fa-regular fa-lightbulb"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 4</span>
+                        <h3 class="fn-title">Memilih Solusi (Decide)</h3>
+                        <p class="fn-desc">Memilih ide solusi yang terbaik</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 5 -->
+                <div class="flow-node node-5">
+                    <div class="fn-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 5</span>
+                        <h3 class="fn-title">Membuat Prototipe (Prototype)</h3>
+                        <p class="fn-desc">Membuat model aplikasi dari solusi terpilih</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 6 -->
+                <div class="flow-node node-6">
+                    <div class="fn-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Tahap 6</span>
+                        <h3 class="fn-title">Menguji ke Pengguna (Test)</h3>
+                        <p class="fn-desc">Menguji solusi secara langsung ke pengguna</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- STEP 7 -->
+                <div class="flow-node node-7">
+                    <div class="fn-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <div class="fn-content">
+                        <span class="fn-sub">Keputusan</span>
+                        <h3 class="fn-title">Evaluasi & Keputusan</h3>
+                        <p class="fn-desc">Lanjut Dikembangkan / Perbaiki / Ulang Sprint</p>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+
+                <!-- END -->
+                <div class="flow-pill" style="background: var(--emerald);">Selesai</div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Export to Image (PNG)
+        function exportImage() {
+            const element = document.getElementById('report-content');
+            
+            // Tambahkan class sementara untuk mengatur border-radius menjadi 0 agar saat diexport jadi gambar pinggirannya rapi
+            element.style.borderRadius = '0';
+            
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                // Kembalikan border-radius
+                element.style.borderRadius = '16px';
+                
+                const link = document.createElement('a');
+                link.download = 'Bagan_Alur_Design_Sprint.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // Export to PDF
+        function exportPDF() {
+            const element = document.getElementById('report-content');
+            
+            element.style.borderRadius = '0'; // Hilangkan border radius untuk PDF
+            
+            const opt = {
+                margin:       [0.5, 0], // Margin atas dan bawah
+                filename:     'Bagan_Alur_Design_Sprint.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.borderRadius = '16px'; // Kembalikan style
+            });
+        }
+    </script>
+</body>
+</html>

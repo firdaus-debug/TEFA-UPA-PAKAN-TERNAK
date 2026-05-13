@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hewan Ternak TEFA Politeknik Negeri Jember - Kambing dan Domba berkualitas dengan sistem grading A-D.">
+    <title>Hewan Ternak - TEFA Pakan Ternak POLIJE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======== NAVBAR ======== -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/UPA LOGO.png" alt="Logo TEFA" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#tentang" class="nav-link">Tentang Kami</a>
+                <a href="produk.html" class="nav-link">Produk Kami</a>
+                <a href="hewan.html" class="nav-link active">Hewan Ternak</a>
+                <a href="index.html#layanan" class="nav-link">Layanan</a>
+                <a href="eduwisata.html" class="nav-link nav-cta-btn"><i class="fas fa-ticket"></i> Eduwisata</a>
+                <div class="user-nav-bar"><a href="login.php" class="user-nav-btn user-nav-login" style="padding: 6px 18px; border-radius: 9999px; background: linear-gradient(135deg, #0e9f8e, #2bb89e); color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; box-shadow:0 2px 10px rgba(14,159,142,0.3);"><i class="fas fa-sign-in-alt"></i> Login</a></div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======== PAGE HEADER ======== -->
+    <section class="page-header page-header-hewan">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <div class="page-header-content" data-aos="fade-up">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Hewan Ternak</span>
+                </div>
+                <h1>Hewan <span>Ternak</span></h1>
+                <p>Kualitas ternak terbaik hasil perawatan intensif tim TEFA. Setiap hewan dinilai dengan sistem grading A hingga D untuk memudahkan pilihan Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== GRADE LEGEND ======== -->
+    <section class="grade-legend-section">
+        <div class="container">
+            <div class="grade-legend" data-aos="fade-up">
+                <h3><i class="fas fa-star"></i> Sistem Grading Hewan Ternak</h3>
+                <p class="grade-legend-desc">Setiap hewan ternak kami dinilai berdasarkan kondisi fisik, kesehatan, dan potensi produksi</p>
+                <div class="grade-items">
+                    <div class="grade-item grade-a">
+                        <div class="grade-badge">A</div>
+                        <div class="grade-info">
+                            <strong>Super Premium</strong>
+                            <span>Kondisi fisik sempurna, genetik unggulan, bobot ideal, bebas penyakit</span>
+                        </div>
+                    </div>
+                    <div class="grade-item grade-b">
+                        <div class="grade-badge">B</div>
+                        <div class="grade-info">
+                            <strong>Premium</strong>
+                            <span>Kondisi fisik sangat baik, genetik baik, bobot di atas rata-rata</span>
+                        </div>
+                    </div>
+                    <div class="grade-item grade-c">
+                        <div class="grade-badge">C</div>
+                        <div class="grade-info">
+                            <strong>Standar</strong>
+                            <span>Kondisi fisik baik, genetik standar, bobot rata-rata, sehat</span>
+                        </div>
+                    </div>
+                    <div class="grade-item grade-d">
+                        <div class="grade-badge">D</div>
+                        <div class="grade-info">
+                            <strong>Ekonomis</strong>
+                            <span>Kondisi fisik cukup, cocok untuk pemeliharaan dasar atau bibit awal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FILTER ======== -->
+    <section class="livestock-section">
+        <div class="container">
+            <div class="filter-tabs" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="kambing">Kambing</button>
+                <button class="filter-btn" data-filter="domba">Domba</button>
+            </div>
+
+            <div class="livestock-grid">
+
+
+                <!-- KAMBING 1 -->
+                <div class="livestock-card" data-category="kambing" data-aos="fade-up" data-aos-delay="100">
+                    <div class="livestock-image">
+                        <img src="images/Kambing Etawa.png" alt="Kambing Etawa" onerror="this.parentElement.classList.add('placeholder-active');">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Kambing<br><small>400x300px</small></span></div>
+                        <div class="livestock-type-badge kambing-badge">Kambing</div>
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Kambing Etawa (PE)</h3>
+                        <p class="livestock-desc">Kambing peranakan Etawa penghasil susu berkualitas tinggi dengan postur tubuh besar dan telinga panjang khas.</p>
+                        <div class="grade-table-section">
+                            <h4><i class="fas fa-chart-bar"></i> Spesifikasi per Grade</h4>
+                            <table class="grade-table">
+                                <thead><tr><th>Grade</th><th>Bobot (kg)</th><th>Umur</th><th>Kondisi</th></tr></thead>
+                                <tbody>
+                                    <tr class="row-grade-a"><td><span class="grade-cell grade-a">A</span></td><td>80 - 120</td><td>2 - 3 tahun</td><td>Produksi susu 2+ liter/hari</td></tr>
+                                    <tr class="row-grade-b"><td><span class="grade-cell grade-b">B</span></td><td>60 - 80</td><td>1.5 - 2.5 tahun</td><td>Produksi susu 1-2 liter/hari</td></tr>
+                                    <tr class="row-grade-c"><td><span class="grade-cell grade-c">C</span></td><td>40 - 60</td><td>1 - 2 tahun</td><td>Postur standar, sehat</td></tr>
+                                    <tr class="row-grade-d"><td><span class="grade-cell grade-d">D</span></td><td>20 - 40</td><td>4 - 12 bulan</td><td>Bibit muda</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="pesan.html?produk=Kambing+Etawa+(PE)" class="btn btn-sm btn-primary"><span>Pesan Sekarang</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- KAMBING 2 -->
+                <div class="livestock-card" data-category="kambing" data-aos="fade-up" data-aos-delay="200">
+                    <div class="livestock-image">
+                        <img src="images/Kambing Kacang.png" alt="Kambing Kacang" onerror="this.parentElement.classList.add('placeholder-active');">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Kambing<br><small>400x300px</small></span></div>
+                        <div class="livestock-type-badge kambing-badge">Kambing</div>
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Kambing Kacang</h3>
+                        <p class="livestock-desc">Kambing lokal Indonesia berukuran kecil yang sangat adaptif, subur, dan cocok untuk peternakan rakyat.</p>
+                        <div class="grade-table-section">
+                            <h4><i class="fas fa-chart-bar"></i> Spesifikasi per Grade</h4>
+                            <table class="grade-table">
+                                <thead><tr><th>Grade</th><th>Bobot (kg)</th><th>Umur</th><th>Kondisi</th></tr></thead>
+                                <tbody>
+                                    <tr class="row-grade-a"><td><span class="grade-cell grade-a">A</span></td><td>30 - 40</td><td>1.5 - 2 tahun</td><td>Gemuk ideal, bulunya rapi</td></tr>
+                                    <tr class="row-grade-b"><td><span class="grade-cell grade-b">B</span></td><td>25 - 30</td><td>1 - 1.5 tahun</td><td>Postur bagus, sehat</td></tr>
+                                    <tr class="row-grade-c"><td><span class="grade-cell grade-c">C</span></td><td>18 - 25</td><td>8 - 12 bulan</td><td>Postur standar</td></tr>
+                                    <tr class="row-grade-d"><td><span class="grade-cell grade-d">D</span></td><td>10 - 18</td><td>3 - 8 bulan</td><td>Cempe siap pelihara</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="pesan.html?produk=Kambing+Kacang" class="btn btn-sm btn-primary"><span>Pesan Sekarang</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- DOMBA 1 -->
+                <div class="livestock-card" data-category="domba" data-aos="fade-up" data-aos-delay="100">
+                    <div class="livestock-image">
+                        <img src="images/Domba Garut.png" alt="Domba Garut" onerror="this.parentElement.classList.add('placeholder-active');">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Domba<br><small>400x300px</small></span></div>
+                        <div class="livestock-type-badge domba-badge">Domba</div>
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Domba Garut</h3>
+                        <p class="livestock-desc">Domba asli Garut dengan tanduk besar melingkar yang khas. Dikenal tangguh dan bernilai tinggi.</p>
+                        <div class="grade-table-section">
+                            <h4><i class="fas fa-chart-bar"></i> Spesifikasi per Grade</h4>
+                            <table class="grade-table">
+                                <thead><tr><th>Grade</th><th>Bobot (kg)</th><th>Umur</th><th>Kondisi</th></tr></thead>
+                                <tbody>
+                                    <tr class="row-grade-a"><td><span class="grade-cell grade-a">A</span></td><td>60 - 90</td><td>2 - 3 tahun</td><td>Tanduk besar, postur gagah</td></tr>
+                                    <tr class="row-grade-b"><td><span class="grade-cell grade-b">B</span></td><td>45 - 60</td><td>1.5 - 2 tahun</td><td>Tanduk baik, gemuk</td></tr>
+                                    <tr class="row-grade-c"><td><span class="grade-cell grade-c">C</span></td><td>30 - 45</td><td>1 - 1.5 tahun</td><td>Postur standar, sehat</td></tr>
+                                    <tr class="row-grade-d"><td><span class="grade-cell grade-d">D</span></td><td>15 - 30</td><td>4 - 12 bulan</td><td>Bibit muda berkualitas</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="pesan.html?produk=Domba+Garut" class="btn btn-sm btn-primary"><span>Pesan Sekarang</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- DOMBA 2 -->
+                <div class="livestock-card" data-category="domba" data-aos="fade-up" data-aos-delay="200">
+                    <div class="livestock-image">
+                        <img src="images/Domba Ekor Tipis 2.png" alt="Domba Ekor Tipis" onerror="this.parentElement.classList.add('placeholder-active');">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Domba<br><small>400x300px</small></span></div>
+                        <div class="livestock-type-badge domba-badge">Domba</div>
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Domba Ekor Tipis</h3>
+                        <p class="livestock-desc">Domba lokal yang sangat populer untuk Qurban dan Aqiqah. Pertumbuhannya cepat dengan daging berkualitas.</p>
+                        <div class="grade-table-section">
+                            <h4><i class="fas fa-chart-bar"></i> Spesifikasi per Grade</h4>
+                            <table class="grade-table">
+                                <thead><tr><th>Grade</th><th>Bobot (kg)</th><th>Umur</th><th>Kondisi</th></tr></thead>
+                                <tbody>
+                                    <tr class="row-grade-a"><td><span class="grade-cell grade-a">A</span></td><td>40 - 55</td><td>1.5 - 2 tahun</td><td>Gemuk ideal, sehat sempurna</td></tr>
+                                    <tr class="row-grade-b"><td><span class="grade-cell grade-b">B</span></td><td>30 - 40</td><td>1 - 1.5 tahun</td><td>Postur baik, sehat</td></tr>
+                                    <tr class="row-grade-c"><td><span class="grade-cell grade-c">C</span></td><td>20 - 30</td><td>8 - 12 bulan</td><td>Postur standar</td></tr>
+                                    <tr class="row-grade-d"><td><span class="grade-cell grade-d">D</span></td><td>10 - 20</td><td>3 - 8 bulan</td><td>Cempe siap pelihara</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="pesan.html?produk=Domba+Ekor+Tipis" class="btn btn-sm btn-primary"><span>Pesan Sekarang</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="footer" id="kontak">
+        <div class="footer-wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,50 1440,60 L1440,0 L0,0 Z" fill="currentColor"></path></svg></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
+                        <span>TEFA</span>
+                    </div>
+                    <p>TEFA Pakan Ternak Politeknik Negeri Jember — Membangun pertanian berkelanjutan untuk masa depan yang lebih baik.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/6285274715625" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="index.html#tentang">Tentang Kami</a></li>
+                        <li><a href="produk.html">Produk Kami</a></li>
+                        <li><a href="hewan.html">Hewan Ternak</a></li>
+                        <li><a href="index.html#layanan">Layanan</a></li>
+                        <li><a href="eduwisata.html">Eduwisata</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak Kami</h4>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Politeknik Negeri Jember, Jl. Mastrip, Jember</span></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp"></i><span><a href="https://wa.me/6285274715625" target="_blank" style="color:inherit;">0852-7471-5625</a></span></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>info@polije.ac.id</span></div>
+                </div>
+                <div class="footer-map">
+                    <h4>Lokasi Kami</h4>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.3!2d113.72!3d-8.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695b617d91f13%3A0x4027a6032f3c2e0!2sPoliteknik%20Negeri%20Jember!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="200" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 TEFA Pakan Ternak — Politeknik Negeri Jember. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
