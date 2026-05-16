@@ -98,9 +98,16 @@ $kategoriLabel = [
                             <span class="product-weight"><i class="fas fa-box"></i> <?= number_format($p['stok'],0) ?> <?= $p['satuan'] ?> tersedia</span>
                             <span style="font-weight:800;color:#0e9f8e;font-size:1.1rem"><?= formatRupiah($p['harga']) ?></span>
                         </div>
-                        <a href="/upa/user/pesan.php?produk=<?= $p['id'] ?>" class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;justify-content:center">
-                            <span>Pesan Sekarang</span><i class="fas fa-arrow-right"></i>
-                        </a>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+                            <button onclick="addToCart(<?= $p['id'] ?>,'<?= addslashes(htmlspecialchars($p['nama'])) ?>',<?= $p['harga'] ?>,'<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>')"
+                                style="padding:10px 6px;background:rgba(14,159,142,0.1);color:#0e9f8e;border:2px solid rgba(14,159,142,0.25);border-radius:10px;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:5px;"
+                                onmouseover="this.style.background='rgba(14,159,142,0.2)'" onmouseout="this.style.background='rgba(14,159,142,0.1)'">
+                                <i class="fas fa-shopping-cart"></i> Keranjang
+                            </button>
+                            <a href="/upa/user/pesan.php?produk=<?= $p['id'] ?>" class="btn btn-primary btn-sm" style="justify-content:center;font-size:0.8rem;padding:10px 6px;">
+                                <i class="fas fa-bolt"></i> Pesan Kini
+                            </a>
+                        </div>
                     </div>
                 </div>
                 <?php endforeach; ?>
@@ -189,5 +196,30 @@ $kategoriLabel = [
     <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="/upa/script.js"></script>
+    <script>
+    const CART_KEY = 'tefa_cart';
+    function addToCart(id, nama, harga, foto) {
+        var cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        var idx = cart.findIndex(function(i){ return i.id == id; });
+        if (idx >= 0) { cart[idx].qty += 1; }
+        else { cart.push({ id: id, nama: nama, harga: harga, foto: foto, qty: 1 }); }
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        // Update badge
+        var total = cart.reduce(function(s,i){ return s + (parseInt(i.qty)||0); }, 0);
+        var badge = document.getElementById('cartBadge');
+        if (badge) { badge.textContent = total > 99 ? '99+' : total; badge.style.display = 'flex'; }
+        // Toast
+        var t = document.getElementById('toastNotif');
+        if (!t) {
+            t = document.createElement('div'); t.id = 'toastNotif';
+            t.style.cssText = 'position:fixed;bottom:28px;right:28px;background:#0e9f8e;color:white;padding:12px 22px;border-radius:12px;font-size:0.87rem;font-weight:600;z-index:99999;box-shadow:0 6px 20px rgba(14,159,142,0.4);transition:opacity 0.4s;';
+            document.body.appendChild(t);
+        }
+        t.textContent = '✅ ' + nama + ' ditambahkan ke keranjang!';
+        t.style.opacity = '1';
+        clearTimeout(t._to);
+        t._to = setTimeout(function(){ t.style.opacity = '0'; }, 2500);
+    }
+    </script>
 </body>
 </html>

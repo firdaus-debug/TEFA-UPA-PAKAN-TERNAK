@@ -18,12 +18,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (navBarWrap) {
                     var icon = '';
                     var label = 'Dashboard';
-                    if (data.role === 'admin') { icon = 'fa-tachometer-alt'; label = 'Admin Panel'; }
-                    else if (data.role === 'manager') { icon = 'fa-chart-pie'; label = 'Manager Panel'; }
-                    else { icon = 'fa-user'; label = 'Halo, ' + data.nama.split(' ')[0]; }
+                    var bgColor = '#0ea5e9';
+                    if (data.role === 'admin') { icon = 'fa-tachometer-alt'; label = 'Admin Panel'; bgColor = '#0ea5e9'; }
+                    else if (data.role === 'manager') { icon = 'fa-chart-pie'; label = 'Manager Panel'; bgColor = '#0ea5e9'; }
+                    else { icon = 'fa-user'; label = 'Halo, ' + data.nama.split(' ')[0]; bgColor = 'linear-gradient(135deg,#0e9f8e,#2bb89e)'; }
                     
                     navBarWrap.innerHTML = `
-                        <a href="${data.dashboardUrl}" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: #0ea5e9; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none;">
+                        <a href="${data.dashboardUrl}" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: ${bgColor}; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none;">
                             <i class="fas ${icon}"></i> ${label}
                         </a>
                         <a href="/upa/logout.php" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: #ef4444 !important; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; margin-left: 6px;">
