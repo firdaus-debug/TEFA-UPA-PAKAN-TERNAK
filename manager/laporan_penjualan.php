@@ -68,7 +68,7 @@ $page = 'penjualan';
                             <span style="color:#3b82f6">Lihat arsip laporan bulanan yang telah dibuat oleh Admin.</span>
                         </div>
                     </div>
-                    <a href="/upa/manager/laporan_bulanan.php" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#0284c7);color:#fff;font-size:0.82rem;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(59,130,246,0.3);transition:all 0.2s">
+                    <a href="/manager/laporan_bulanan.php" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#0284c7);color:#fff;font-size:0.82rem;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(59,130,246,0.3);transition:all 0.2s">
                         <i class="fas fa-calendar-check"></i> Lihat Laporan Bulanan
                     </a>
                 </div>

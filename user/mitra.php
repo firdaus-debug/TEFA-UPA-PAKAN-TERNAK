@@ -9,11 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <?php include 'navbar.php'; ?>
-    <section class="page-header"><div class="page-header-overlay"></div><div class="container"><div class="page-header-content" data-aos="fade-up"><div class="breadcrumb"><a href="/upa/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Pendaftaran Mitra</span></div><h1>Pendaftaran <span>Mitra</span></h1><p>Bergabunglah bersama TEFA Pakan Ternak sebagai mitra produksi atau mitra budidaya.</p></div></div></section>
+    <section class="page-header"><div class="page-header-overlay"></div><div class="container"><div class="page-header-content" data-aos="fade-up"><div class="breadcrumb"><a href="/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Pendaftaran Mitra</span></div><h1>Pendaftaran <span>Mitra</span></h1><p>Bergabunglah bersama TEFA Pakan Ternak sebagai mitra produksi atau mitra budidaya.</p></div></div></section>
 
     <section class="order-section">
         <div class="container">
@@ -80,6 +80,6 @@
 
     <?php include 'footer.php'; ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="/upa/script.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>

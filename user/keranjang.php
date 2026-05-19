@@ -24,7 +24,7 @@ foreach ($allProduk as $p) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
     <style>
         .cart-section { padding: 100px 0 60px; background: #f4f7f6; min-height: 100vh; }
         .cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
@@ -182,7 +182,7 @@ foreach ($allProduk as $p) {
     <div class="page-header-overlay"></div>
     <div class="container">
         <div class="page-header-content">
-            <div class="breadcrumb"><a href="/upa/user/index.php">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Keranjang</span></div>
+            <div class="breadcrumb"><a href="/user/index.php">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Keranjang</span></div>
             <h1>Keranjang <span>Belanja</span></h1>
             <p>Produk yang sudah Anda pilih akan tersimpan di sini</p>
         </div>
@@ -204,7 +204,7 @@ foreach ($allProduk as $p) {
                             <div class="cart-empty" id="cartEmpty">
                                 <i class="fas fa-shopping-cart"></i>
                                 <p>Keranjang masih kosong</p>
-                                <a href="/upa/user/katalog.php" class="btn-lihat-produk">
+                                <a href="/user/katalog.php" class="btn-lihat-produk">
                                     <i class="fas fa-store"></i> Lihat Produk
                                 </a>
                             </div>
@@ -222,8 +222,8 @@ foreach ($allProduk as $p) {
                         <div class="suggest-grid">
                             <?php foreach (array_slice($allProduk, 0, 6) as $p): ?>
                             <div class="suggest-card">
-                                <img src="/upa/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>"
-                                     onerror="this.src='/upa/images/update gambar pakan1.png'"
+                                <img src="/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>"
+                                     onerror="this.src='/images/update gambar pakan1.png'"
                                      alt="<?= htmlspecialchars($p['nama']) ?>">
                                 <h5><?= htmlspecialchars($p['nama']) ?></h5>
                                 <div class="sprice">Rp <?= number_format($p['harga'], 0, ',', '.') ?>/50kg</div>
@@ -259,7 +259,7 @@ foreach ($allProduk as $p) {
                     <button class="order-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
                         <i class="fab fa-whatsapp" style="font-size:1.2rem"></i> Pesan via WhatsApp
                     </button>
-                    <a href="/upa/user/katalog.php" style="display:block;text-align:center;margin-top:12px;font-size:0.83rem;color:#888;text-decoration:none;">
+                    <a href="/user/katalog.php" style="display:block;text-align:center;margin-top:12px;font-size:0.83rem;color:#888;text-decoration:none;">
                         <i class="fas fa-arrow-left"></i> Lanjut Belanja
                     </a>
 
@@ -313,7 +313,7 @@ foreach ($allProduk as $p) {
 </div>
 
 <?php include 'footer.php'; ?>
-<script src="/upa/script.js"></script>
+<script src="/script.js"></script>
 <style>
 .btn-lihat-produk {
     display: inline-flex !important;
@@ -433,9 +433,9 @@ function renderCart() {
 
     listEl.innerHTML = cart.map(function(item) {
         var subtotal = item.harga * item.qty;
-        var imgSrc = item.foto ? '/upa/' + item.foto : '/upa/images/update gambar pakan1.png';
+        var imgSrc = item.foto ? '/' + item.foto : '/images/update gambar pakan1.png';
         return '<div class="cart-item">' +
-            '<img class="cart-img" src="' + imgSrc + '" onerror="this.src=\'/upa/images/update gambar pakan1.png\'" alt="' + item.nama + '">' +
+            '<img class="cart-img" src="' + imgSrc + '" onerror="this.src=\'/images/update gambar pakan1.png\'" alt="' + item.nama + '">' +
             '<div class="cart-item-info">' +
                 '<h4>' + item.nama + '</h4>' +
                 '<div class="price">' + formatRp(item.harga) + '/50kg</div>' +

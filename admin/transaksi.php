@@ -295,7 +295,7 @@ if ($action === 'laporan' && $bulan && $tahun) {
                         </div>
                     </div>
                     <?php if ($detail['bukti_pembayaran']): ?>
-                    <div class="detail-row"><span class="detail-label">Bukti Bayar</span><span class="detail-value"><a href="/upa/<?= $detail['bukti_pembayaran'] ?>" target="_blank"><img src="/upa/<?= $detail['bukti_pembayaran'] ?>" style="max-width:200px;border-radius:8px"></a></span></div>
+                    <div class="detail-row"><span class="detail-label">Bukti Bayar</span><span class="detail-value"><a href="/<?= $detail['bukti_pembayaran'] ?>" target="_blank"><img src="/<?= $detail['bukti_pembayaran'] ?>" style="max-width:200px;border-radius:8px"></a></span></div>
                     <?php endif; ?>
                     <?php if ($detail['catatan']): ?>
                     <div class="detail-row"><span class="detail-label">Catatan</span><span class="detail-value" style="white-space:pre-wrap"><?= htmlspecialchars($detail['catatan']) ?></span></div>

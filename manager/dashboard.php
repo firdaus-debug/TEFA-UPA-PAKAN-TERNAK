@@ -132,7 +132,7 @@ $maxStokKat = max($stokColumns ?: [1]);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <link rel="stylesheet" href="/upa/manager/manager-style.css?v=<?= filemtime(__DIR__.'/manager-style.css') ?>">
+    <link rel="stylesheet" href="/manager/manager-style.css?v=<?= filemtime(__DIR__.'/manager-style.css') ?>">
 
     <style>
         /* Emergency inline fallback — pastikan layout tidak collapse kalau CSS ext gagal */
@@ -160,8 +160,8 @@ $maxStokKat = max($stokColumns ?: [1]);
         <!-- ========= SIDEBAR ========= -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="/upa/manager/dashboard.php" class="sidebar-logo">
-                    <img src="/upa/images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'">
+                <a href="/manager/dashboard.php" class="sidebar-logo">
+                    <img src="/images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'">
                     <div class="sidebar-logo-text">
                         <span>TEFA Manager</span>
                         <span>UPA Pakan Ternak</span>
@@ -183,37 +183,37 @@ $maxStokKat = max($stokColumns ?: [1]);
             <nav class="sidebar-nav">
                 <div class="nav-section">
                     <span class="nav-section-title">Menu Utama</span>
-                    <a href="/upa/manager/dashboard.php" class="sidebar-link <?= $page === 'dashboard' ? 'active' : '' ?>">
+                    <a href="/manager/dashboard.php" class="sidebar-link <?= $page === 'dashboard' ? 'active' : '' ?>">
                         <i class="fas fa-chart-pie"></i><span>Dashboard</span>
                     </a>
                 </div>
                 <div class="nav-section">
                     <span class="nav-section-title">Laporan</span>
-                    <a href="/upa/manager/laporan_penjualan.php" class="sidebar-link <?= $page === 'penjualan' ? 'active' : '' ?>">
+                    <a href="/manager/laporan_penjualan.php" class="sidebar-link <?= $page === 'penjualan' ? 'active' : '' ?>">
                         <i class="fas fa-chart-line"></i><span>Laporan Penjualan</span>
                     </a>
-                    <a href="/upa/manager/laporan_produksi.php" class="sidebar-link <?= $page === 'produksi' ? 'active' : '' ?>">
+                    <a href="/manager/laporan_produksi.php" class="sidebar-link <?= $page === 'produksi' ? 'active' : '' ?>">
                         <i class="fas fa-industry"></i><span>Laporan Produksi</span>
                     </a>
-                    <a href="/upa/manager/laporan_stok.php" class="sidebar-link <?= $page === 'stok' ? 'active' : '' ?>">
+                    <a href="/manager/laporan_stok.php" class="sidebar-link <?= $page === 'stok' ? 'active' : '' ?>">
                         <i class="fas fa-warehouse"></i><span>Laporan Stok</span>
                     </a>
                 </div>
                 <div class="nav-section">
                     <span class="nav-section-title">Data</span>
-                    <a href="/upa/manager/data_mitra.php" class="sidebar-link <?= $page === 'mitra' ? 'active' : '' ?>">
+                    <a href="/manager/data_mitra.php" class="sidebar-link <?= $page === 'mitra' ? 'active' : '' ?>">
                         <i class="fas fa-handshake"></i><span>Data Mitra</span>
                     </a>
-                    <a href="/upa/manager/dokumentasi.php" class="sidebar-link <?= $page === 'dokumentasi' ? 'active' : '' ?>">
+                    <a href="/manager/dokumentasi.php" class="sidebar-link <?= $page === 'dokumentasi' ? 'active' : '' ?>">
                         <i class="fas fa-images"></i><span>Dokumentasi</span>
                     </a>
                 </div>
                 <div class="nav-section">
                     <span class="nav-section-title">Lainnya</span>
-                    <a href="/upa/user/index.php" class="sidebar-link" target="_blank">
+                    <a href="/user/index.php" class="sidebar-link" target="_blank">
                         <i class="fas fa-external-link-alt"></i><span>Lihat Website</span>
                     </a>
-                    <a href="/upa/logout.php" class="sidebar-link sidebar-link-danger">
+                    <a href="/logout.php" class="sidebar-link sidebar-link-danger">
                         <i class="fas fa-sign-out-alt"></i><span>Logout</span>
                     </a>
                 </div>
@@ -252,7 +252,7 @@ $maxStokKat = max($stokColumns ?: [1]);
                             <span class="user-role">Manager</span>
                         </div>
                     </div>
-                    <a href="/upa/logout.php" class="topbar-logout" title="Logout">
+                    <a href="/logout.php" class="topbar-logout" title="Logout">
                         <i class="fas fa-sign-out-alt"></i>
                     </a>
                 </div>

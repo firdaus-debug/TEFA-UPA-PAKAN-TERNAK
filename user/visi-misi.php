@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <?php include 'navbar.php'; ?>
@@ -20,7 +20,7 @@
         <div class="page-header-overlay"></div>
         <div class="container">
             <div class="page-header-content" data-aos="fade-up">
-                <div class="breadcrumb"><a href="/upa/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Visi & Misi</span></div>
+                <div class="breadcrumb"><a href="/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Visi & Misi</span></div>
                 <h1>Visi & <span>Misi</span></h1>
                 <p>Arah dan tujuan TEFA Pakan Ternak dalam memajukan industri peternakan.</p>
             </div>
@@ -31,7 +31,7 @@
         <div class="container">
             <div class="about-wrapper">
                 <div class="about-image" data-aos="fade-right">
-                    <img src="/upa/images/visi-foto.jpg" alt="Visi TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/visi-foto.jpg" alt="Visi TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Visi TEFA<br><small>600 x 400px</small></span></div>
                     <div class="about-decoration"></div>
                 </div>
@@ -66,7 +66,7 @@
                     <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-users"></i></div><div><strong>Pengabdian Masyarakat</strong><p>Memberikan layanan konsultasi dan pendampingan kepada peternak.</p></div></div>
                 </div>
                 <div class="about-image" data-aos="fade-left">
-                    <img src="/upa/images/misi-foto.jpg" alt="Misi TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/misi-foto.jpg" alt="Misi TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Misi TEFA<br><small>600 x 400px</small></span></div>
                     <div class="about-decoration"></div>
                 </div>
@@ -76,6 +76,6 @@
 
     <?php include 'footer.php'; ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="/upa/script.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>

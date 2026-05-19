@@ -20,7 +20,7 @@
                 <span class="user-role">Manager</span>
             </div>
         </div>
-        <a href="/upa/logout.php" class="topbar-logout" title="Logout">
+        <a href="/logout.php" class="topbar-logout" title="Logout">
             <i class="fas fa-sign-out-alt"></i>
         </a>
     </div>

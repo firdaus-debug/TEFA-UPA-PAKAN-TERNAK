@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <?php include 'navbar.php'; ?>
@@ -20,7 +20,7 @@
         <div class="page-header-overlay"></div>
         <div class="container">
             <div class="page-header-content" data-aos="fade-up">
-                <div class="breadcrumb"><a href="/upa/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Profil Manager</span></div>
+                <div class="breadcrumb"><a href="/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Profil Manager</span></div>
                 <h1>Profil <span>Manager</span></h1>
                 <p>Mengenal lebih dekat pemimpin TEFA Pakan Ternak Politeknik Negeri Jember.</p>
             </div>
@@ -31,7 +31,7 @@
         <div class="container">
             <div class="about-wrapper">
                 <div class="about-image" data-aos="fade-right">
-                    <img src="/upa/images/manager-mira.jpg" alt="Mira Andriani, S.Pt., MP" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/manager-mira.jpg" alt="Mira Andriani, S.Pt., MP" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-user-tie"></i><span>Foto Manager<br><small>Mira Andriani, S.Pt., MP</small></span></div>
                     <div class="about-decoration"></div>
                     <div class="about-exp-badge"><div class="exp-num"><i class="fas fa-star" style="font-size:0.9rem;"></i></div><div class="exp-label">Manager<br>TEFA</div></div>
@@ -63,6 +63,6 @@
 
     <?php include 'footer.php'; ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="/upa/script.js"></script>
+    <script src="/script.js"></script>
 </body>
 </html>

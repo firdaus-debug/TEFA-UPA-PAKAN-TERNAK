@@ -231,7 +231,7 @@ if ($filterRole && in_array($filterRole, ['admin', 'manager', 'user'])) {
                         <a href="users.php?filter=admin" class="filter-link <?= $filterRole === 'admin' ? 'active active-admin' : '' ?>"><i class="fas fa-user-shield"></i> Admin</a>
                         <a href="users.php?filter=manager" class="filter-link <?= $filterRole === 'manager' ? 'active active-manager' : '' ?>"><i class="fas fa-user-tie"></i> Manager</a>
                         <a href="users.php?filter=user" class="filter-link <?= $filterRole === 'user' ? 'active' : '' ?>"><i class="fas fa-user"></i> User</a>
-                        <a href="/upa/register.php" class="filter-link" style="margin-left:auto;background:#0e9f8e;color:#fff;border-color:#0e9f8e"><i class="fas fa-user-plus"></i> Tambah User</a>
+                        <a href="/register.php" class="filter-link" style="margin-left:auto;background:#0e9f8e;color:#fff;border-color:#0e9f8e"><i class="fas fa-user-plus"></i> Tambah User</a>
                     </div>
 
                     <div class="content-card">

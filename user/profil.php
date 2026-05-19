@@ -42,8 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $uploadResult = uploadFile($_FILES['foto_profil'], 'uploads/profil');
             if ($uploadResult['success']) {
                 // Hapus foto lama kalau masih ada
-                if ($foto && file_exists($_SERVER['DOCUMENT_ROOT'] . '/upa/' . $foto)) {
-                    @unlink($_SERVER['DOCUMENT_ROOT'] . '/upa/' . $foto);
+                if ($foto && file_exists($_SERVER['DOCUMENT_ROOT'] . '/' . $foto)) {
+                    @unlink($_SERVER['DOCUMENT_ROOT'] . '/' . $foto);
                 }
                 $foto = $uploadResult['filename'];
             } else {
@@ -67,9 +67,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 // Buat URL foto profil kalau file-nya ada
 $fotoUrl = '';
 if (!empty($user['foto'])) {
-    $fotoPath = $_SERVER['DOCUMENT_ROOT'] . '/upa/' . $user['foto'];
+    $fotoPath = $_SERVER['DOCUMENT_ROOT'] . '/' . $user['foto'];
     if (file_exists($fotoPath)) {
-        $fotoUrl = '/upa/' . $user['foto'];
+        $fotoUrl = '/' . $user['foto'];
     }
 }
 ?>
@@ -83,7 +83,7 @@ if (!empty($user['foto'])) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
     <style>
         .profil-section { padding: 100px 0 60px; background: #f4f7f6; min-height: 100vh; }
         .profil-grid { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
@@ -238,7 +238,7 @@ if (!empty($user['foto'])) {
     <div class="page-header-overlay"></div>
     <div class="container">
         <div class="page-header-content">
-            <div class="breadcrumb"><a href="/upa/user/index.php">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Profil Saya</span></div>
+            <div class="breadcrumb"><a href="/user/index.php">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Profil Saya</span></div>
             <h1>Profil <span>Saya</span></h1>
             <p>Kelola informasi akun dan riwayat pesanan Anda</p>
         </div>
@@ -281,7 +281,7 @@ if (!empty($user['foto'])) {
                             <i class="fas fa-history"></i> Riwayat Pesanan
                         </button>
                         <hr style="margin:10px 0;border:none;border-top:1px solid #f0f0f0;">
-                        <a href="/upa/logout.php" class="pmenu-item" style="color:#ef4444;">
+                        <a href="/logout.php" class="pmenu-item" style="color:#ef4444;">
                             <i class="fas fa-sign-out-alt"></i> Logout
                         </a>
                     </div>
@@ -396,7 +396,7 @@ if (!empty($user['foto'])) {
                         <div class="tx-empty">
                             <i class="fas fa-box-open"></i>
                             <p>Belum ada pesanan</p>
-                            <a href="/upa/user/keranjang.php" class="pbtn pbtn-primary" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;text-decoration:none;">
+                            <a href="/user/keranjang.php" class="pbtn pbtn-primary" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;text-decoration:none;">
                                 <i class="fas fa-shopping-cart"></i> Mulai Belanja
                             </a>
                         </div>
@@ -433,7 +433,7 @@ if (!empty($user['foto'])) {
 </section>
 
 <?php include 'footer.php'; ?>
-<script src="/upa/script.js"></script>
+<script src="/script.js"></script>
 <script>
 function switchTab(tab, btn) {
     document.querySelectorAll('.ppanel').forEach(function(p) { p.classList.remove('active'); });

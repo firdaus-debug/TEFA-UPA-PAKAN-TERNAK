@@ -233,15 +233,15 @@ $totalAll = array_sum($stats);
                 <?php foreach ($list as $doc): ?>
                 <div class="gallery-card">
                     <div class="gallery-img-wrap">
-                        <img src="/upa/<?= htmlspecialchars($doc['file_path']) ?>"
+                        <img src="/<?= htmlspecialchars($doc['file_path']) ?>"
                              alt="<?= htmlspecialchars($doc['judul']) ?>"
                              onerror="this.parentElement.innerHTML='<div style=\'background:#f0f2f5;width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><i class=\'fas fa-image\' style=\'font-size:2rem;color:#cbd5e1\'></i></div>'"
                              loading="lazy">
                         <div class="gallery-overlay">
-                            <a href="#" onclick="openLightbox('/upa/<?= htmlspecialchars($doc['file_path']) ?>');return false">
+                            <a href="#" onclick="openLightbox('/<?= htmlspecialchars($doc['file_path']) ?>');return false">
                                 <i class="fas fa-expand"></i> Lihat
                             </a>
-                            <a href="/upa/<?= htmlspecialchars($doc['file_path']) ?>" download>
+                            <a href="/<?= htmlspecialchars($doc['file_path']) ?>" download>
                                 <i class="fas fa-download"></i>
                             </a>
                         </div>

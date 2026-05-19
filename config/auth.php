@@ -32,7 +32,7 @@ function isUser()
 function requireLogin()
 {
     if (!isLoggedIn()) {
-        header('Location: /upa/login.php');
+        header('Location: /login.php');
         exit;
     }
 }
@@ -41,7 +41,7 @@ function requireLogin()
 function requireAdmin()
 {
     if (!isLoggedIn() || !isAdmin()) {
-        header('Location: /upa/login.php');
+        header('Location: /login.php');
         exit;
     }
 }
@@ -50,7 +50,7 @@ function requireAdmin()
 function requireManager()
 {
     if (!isLoggedIn() || !isManager()) {
-        header('Location: /upa/login.php');
+        header('Location: /login.php');
         exit;
     }
 }
@@ -59,7 +59,7 @@ function requireManager()
 function requireUser()
 {
     if (!isLoggedIn()) {
-        header('Location: /upa/login.php');
+        header('Location: /login.php');
         exit;
     }
 }

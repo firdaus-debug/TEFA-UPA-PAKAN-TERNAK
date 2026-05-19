@@ -6,11 +6,11 @@ require_once 'config/User.php';
 // Kalau sudah login, langsung arahkan ke dashboard sesuai role
 if (isLoggedIn()) {
     if (isAdmin()) {
-        header('Location: /upa/admin/index.php');
+        header('Location: /admin/index.php');
     } elseif (isManager()) {
-        header('Location: /upa/manager/dashboard.php');
+        header('Location: /manager/dashboard.php');
     } else {
-        header('Location: /upa/user/index.php');
+        header('Location: /user/index.php');
     }
     exit;
 }
@@ -48,11 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Arahkan ke halaman yang sesuai dengan role
             if ($user['role'] === 'admin') {
-                header('Location: /upa/admin/index.php');
+                header('Location: /admin/index.php');
             } elseif ($user['role'] === 'manager') {
-                header('Location: /upa/manager/dashboard.php');
+                header('Location: /manager/dashboard.php');
             } else {
-                header('Location: /upa/user/index.php');
+                header('Location: /user/index.php');
             }
             exit;
         } else {
@@ -256,7 +256,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="login-wrapper">
         <div class="login-banner">
-            <div class="banner-icon"><img src="/upa/images/UPA LOGO.png"alt="LOGO UPA"></div>
+            <div class="banner-icon"><img src="/images/UPA LOGO.png"alt="LOGO UPA"></div>
             <h1 class="banner-title">TEFA <span>Pakan Ternak</span></h1>
             <p class="banner-desc">Sistem Informasi Teaching Factory Pakan Ternak Politeknik Negeri Jember</p>
             <div class="banner-features">

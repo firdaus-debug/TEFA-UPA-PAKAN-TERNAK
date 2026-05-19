@@ -4,7 +4,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <div class="footer-logo">
-                    <img src="/upa/images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="/images/UPA LOGO.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="logo-fallback" style="display:none;"><i class="fas fa-leaf"></i></div>
                     <span>TEFA</span>
                 </div>
@@ -20,11 +20,11 @@
             <div class="footer-links">
                 <h4>Navigasi</h4>
                 <ul>
-                    <li><a href="/upa/user/index.php">Beranda</a></li>
-                    <li><a href="/upa/user/katalog.php">Produk Kami</a></li>
-                    <li><a href="/upa/user/hewan.php">Hewan Ternak</a></li>
-                    <li><a href="/upa/user/index.php#layanan">Layanan</a></li>
-                    <li><a href="/upa/user/eduwisata.php">Eduwisata</a></li>
+                    <li><a href="/user/index.php">Beranda</a></li>
+                    <li><a href="/user/katalog.php">Produk Kami</a></li>
+                    <li><a href="/user/hewan.php">Hewan Ternak</a></li>
+                    <li><a href="/user/index.php#layanan">Layanan</a></li>
+                    <li><a href="/user/eduwisata.php">Eduwisata</a></li>
                 </ul>
             </div>
             <div class="footer-contact">

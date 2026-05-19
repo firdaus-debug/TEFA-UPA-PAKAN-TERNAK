@@ -35,7 +35,7 @@ $kategoriLabel = [
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="/upa/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <?php include 'navbar.php'; ?>
@@ -45,7 +45,7 @@ $kategoriLabel = [
         <div class="page-header-overlay"></div>
         <div class="container">
             <div class="page-header-content" data-aos="fade-up">
-                <div class="breadcrumb"><a href="/upa/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Produk Kami</span></div>
+                <div class="breadcrumb"><a href="/user/index.php"><i class="fas fa-home"></i> Beranda</a><i class="fas fa-chevron-right"></i><span>Produk Kami</span></div>
                 <h1>Produk <span>Pakan Ternak</span></h1>
                 <p>Berbagai produk pakan ternak berkualitas tinggi dengan kandungan nutrisi lengkap untuk mendukung pertumbuhan optimal hewan ternak Anda.</p>
             </div>
@@ -67,7 +67,7 @@ $kategoriLabel = [
                 <?php foreach ($produkList as $p): ?>
                 <div class="product-card" data-aos="fade-up">
                     <div class="product-image">
-                        <img src="/upa/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>" alt="<?= htmlspecialchars($p['nama']) ?>" onerror="this.src='/upa/images/update gambar pakan1.png'">
+                        <img src="/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>" alt="<?= htmlspecialchars($p['nama']) ?>" onerror="this.src='/images/update gambar pakan1.png'">
                         <span class="product-badge"><?= $kategoriLabel[$p['kategori']] ?? $p['kategori'] ?></span>
                     </div>
                     <div class="product-info">
@@ -104,7 +104,7 @@ $kategoriLabel = [
                                 onmouseover="this.style.background='rgba(14,159,142,0.2)'" onmouseout="this.style.background='rgba(14,159,142,0.1)'">
                                 <i class="fas fa-shopping-cart"></i> Keranjang
                             </button>
-                            <a href="/upa/user/pesan.php?produk=<?= $p['id'] ?>" class="btn btn-primary btn-sm" style="justify-content:center;font-size:0.8rem;padding:10px 6px;">
+                            <a href="/user/pesan.php?produk=<?= $p['id'] ?>" class="btn btn-primary btn-sm" style="justify-content:center;font-size:0.8rem;padding:10px 6px;">
                                 <i class="fas fa-bolt"></i> Pesan Kini
                             </a>
                         </div>
@@ -195,7 +195,7 @@ $kategoriLabel = [
 
     <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="/upa/script.js"></script>
+    <script src="/script.js"></script>
     <script>
     const CART_KEY = 'tefa_cart';
     function addToCart(id, nama, harga, foto) {

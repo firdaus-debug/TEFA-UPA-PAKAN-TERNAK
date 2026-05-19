@@ -127,7 +127,7 @@ $kategoriLabel = [
                             <?php foreach ($produkList as $p): ?>
                             <tr>
                                 <td>
-                                    <img src="/upa/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>" class="product-thumb" alt="" onerror="this.src='/upa/images/update gambar pakan1.png'">
+                                    <img src="/<?= $p['foto'] ?: 'images/update gambar pakan1.png' ?>" class="product-thumb" alt="" onerror="this.src='/images/update gambar pakan1.png'">
                                 </td>
                                 <td><strong><?= htmlspecialchars($p['nama']) ?></strong></td>
                                 <td><?= $kategoriLabel[$p['kategori']] ?? $p['kategori'] ?></td>
@@ -206,7 +206,7 @@ $kategoriLabel = [
                             <label>Foto Produk</label>
                             <input type="file" name="foto" class="form-control" accept="image/*">
                             <?php if (!empty($produkEdit['foto'])): ?>
-                            <img src="/upa/<?= $produkEdit['foto'] ?>" class="img-preview" alt="">
+                            <img src="/<?= $produkEdit['foto'] ?>" class="img-preview" alt="">
                             <?php endif; ?>
                         </div>
                         <div class="form-group">

@@ -89,7 +89,7 @@ $activePage = 'home';
     <!-- ======== LOADING SCREEN ======== -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-logo">
-            <img src="/upa/images/UPA LOGO.png" alt="Logo UPA">
+            <img src="/images/UPA LOGO.png" alt="Logo UPA">
         </div>
         <div class="loading-spinner"></div>
         <div class="loading-text">Loading TEFA UPA System...</div>
@@ -111,7 +111,7 @@ $activePage = 'home';
             <p class="hero-desc">Menciptakan pakan ternak berkualitas melalui inovasi dan pembelajaran. Mendukung peternakan yang lebih produktif dan berkelanjutan.</p>
             <div class="hero-buttons">
                 <a href="#tentang" class="btn btn-primary"><span>Jelajahi</span><i class="fas fa-arrow-right"></i></a>
-                <a href="/upa/user/katalog.php" class="btn btn-outline"><span>Lihat Produk</span></a>
+                <a href="/user/katalog.php" class="btn btn-outline"><span>Lihat Produk</span></a>
             </div>
         </div>
         <div class="hero-scroll"><a href="#fitur"><div class="mouse"><div class="wheel"></div></div><span>Scroll ke bawah</span></a></div>
@@ -126,12 +126,12 @@ $activePage = 'home';
                     <h3>Konsultan</h3>
                     <p>Konsultasi profesional seputar peternakan dan pakan ternak bersama tim ahli berpengalaman</p>
                 </a>
-                <a href="/upa/user/mitra.php?jenis=produksi" class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <a href="/user/mitra.php?jenis=produksi" class="feature-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="feature-icon"><i class="fas fa-industry"></i></div>
                     <h3>Mitra Produksi</h3>
                     <p>Kemitraan produksi yang saling menguntungkan dan berkelanjutan</p>
                 </a>
-                <a href="/upa/user/mitra.php?jenis=budidaya" class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <a href="/user/mitra.php?jenis=budidaya" class="feature-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
                     <h3>Mitra Budidaya</h3>
                     <p>Program budidaya inovatif dengan pendampingan ahli berpengalaman</p>
@@ -149,27 +149,27 @@ $activePage = 'home';
                 <p class="section-sub">Kenali lebih dekat tim profesional di balik TEFA Pakan Ternak</p>
             </div>
             <div class="org-grid" data-aos="fade-up">
-                <a href="/upa/user/struktur.php" class="org-card">
+                <a href="/user/struktur.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-sitemap"></i></div>
                     <h4>Struktur Organisasi</h4>
                 </a>
-                <a href="/upa/user/visi-misi.php" class="org-card">
+                <a href="/user/visi-misi.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-bullseye"></i></div>
                     <h4>Visi & Misi</h4>
                 </a>
-                <a href="/upa/user/profil-manager.php" class="org-card">
+                <a href="/user/profil-manager.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-user-tie"></i></div>
                     <h4>Profil Manager</h4>
                 </a>
-                <a href="/upa/user/profil-staff.php" class="org-card">
+                <a href="/user/profil-staff.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-users-cog"></i></div>
                     <h4>Profil Staff</h4>
                 </a>
-                <a href="/upa/user/tim-support.php" class="org-card">
+                <a href="/user/tim-support.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-people-carry"></i></div>
                     <h4>Tim Support</h4>
                 </a>
-                <a href="/upa/user/kegiatan.php" class="org-card">
+                <a href="/user/kegiatan.php" class="org-card">
                     <div class="org-icon"><i class="fas fa-camera"></i></div>
                     <h4>Kegiatan</h4>
                 </a>
@@ -182,7 +182,7 @@ $activePage = 'home';
         <div class="container">
             <div class="about-wrapper">
                 <div class="about-image" data-aos="fade-right" data-aos-duration="1000">
-                    <img src="/upa/images/GUDANG.jpg" alt="Tentang TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/GUDANG.jpg" alt="Tentang TEFA" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Foto Kegiatan TEFA<br><small>600 x 400px</small></span></div>
                     <div class="about-decoration"></div>
                     <div class="about-exp-badge">
@@ -200,7 +200,7 @@ $activePage = 'home';
                         <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Tersedia: Crumble, Pellet, & Tepung (Mash)</span></div>
                         <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Dikemas dalam karung 50 kg</span></div>
                     </div>
-                    <a href="/upa/user/katalog.php" class="btn btn-primary"><span>Lihat Produk</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/katalog.php" class="btn btn-primary"><span>Lihat Produk</span><i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -248,10 +248,10 @@ $activePage = 'home';
                     <span class="section-tag section-tag-light">Produk Unggulan</span>
                     <h2 class="cta-title">Produk berkualitas,<br>layanan terpercaya.</h2>
                     <p class="cta-text">Bersama TEFA Pakan Ternak, tumbuh dan maju bersama. Kami menyediakan berbagai produk pakan ternak dan peternakan berkualitas premium.</p>
-                    <a href="/upa/user/katalog.php" class="btn btn-white"><span>Lihat Produk</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/katalog.php" class="btn btn-white"><span>Lihat Produk</span><i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="cta-image" data-aos="fade-left" data-aos-duration="1000">
-                    <img src="/upa/images/update gambar pakan1.png?v=<?= filemtime($_SERVER['DOCUMENT_ROOT'].'/upa/images/update gambar pakan1.png') ?>" alt="Produk TEFA" class="cta-main-img" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/update gambar pakan1.png?v=<?= filemtime($_SERVER['DOCUMENT_ROOT'].'/images/update gambar pakan1.png') ?>" alt="Produk TEFA" class="cta-main-img" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder img-placeholder-dark"><i class="fas fa-image"></i><span>Foto Produk Utama<br><small>500 x 500px</small></span></div>
                 </div>
             </div>
@@ -271,49 +271,49 @@ $activePage = 'home';
                     <div class="service-icon"><i class="fas fa-industry"></i></div>
                     <h3>Produksi Pakan Ternak</h3>
                     <p>Produksi pakan unggas dan ruminansia dengan merek "Super Feed Sip (SFSip)"</p>
-                    <a href="/upa/user/katalog.php" class="service-link">Lihat Produk <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/katalog.php" class="service-link">Lihat Produk <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="150">
                     <div class="service-icon"><i class="fas fa-blender"></i></div>
                     <h3>Jasa Mixing Pakan</h3>
                     <p>Layanan pencampuran bahan pakan sesuai formulasi yang diinginkan</p>
-                    <a href="/upa/user/layanan-mixing.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-mixing.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="service-icon"><i class="fas fa-cogs"></i></div>
                     <h3>Jasa Grinding</h3>
                     <p>Layanan penggilingan bahan baku pakan menjadi ukuran partikel diinginkan</p>
-                    <a href="/upa/user/layanan-grinding.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-grinding.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="250">
                     <div class="service-icon"><i class="fas fa-compress-alt"></i></div>
                     <h3>Jasa Pelleting</h3>
                     <p>Layanan pembuatan pakan bentuk pellet dengan mesin pelleting modern</p>
-                    <a href="/upa/user/layanan-pelleting.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-pelleting.php" class="service-link">Pesan Jasa <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="service-icon"><i class="fas fa-comments"></i></div>
                     <h3>Konsultasi Peternak</h3>
                     <p>Konsultasi seputar peternakan dan nutrisi pakan ternak bersama tim ahli</p>
-                    <a href="/upa/user/layanan-konsultasi.php" class="service-link">Konsultasi <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-konsultasi.php" class="service-link">Konsultasi <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="150">
                     <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
                     <h3>Eduwisata</h3>
                     <p>Program edukasi wisata pertanian dan peternakan untuk pelajar dan mahasiswa</p>
-                    <a href="/upa/user/eduwisata.php" class="service-link">Daftar <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/eduwisata.php" class="service-link">Daftar <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="service-icon"><i class="fas fa-mosque"></i></div>
                     <h3>Program Kurban</h3>
                     <p>Penitipan domba/kambing untuk persiapan Qurban dan Aqiqah dengan pakan berkualitas</p>
-                    <a href="/upa/user/layanan-kurban.php" class="service-link">Daftar <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-kurban.php" class="service-link">Daftar <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card" data-aos="fade-up" data-aos-delay="250">
                     <div class="service-icon"><i class="fas fa-egg"></i></div>
                     <h3>Penjualan Telur & Susu</h3>
                     <p>Penjualan telur ayam dan susu sapi segar hasil produksi peternakan TEFA</p>
-                    <a href="/upa/user/layanan-telur-susu.php" class="service-link">Beli <i class="fas fa-arrow-right"></i></a>
+                    <a href="/user/layanan-telur-susu.php" class="service-link">Beli <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -402,22 +402,22 @@ $activePage = 'home';
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-large" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="/upa/images/KEGIATAN1.jpeg" alt="Kegiatan 1" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/KEGIATAN1.jpeg" alt="Kegiatan 1" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Kegiatan 1<br><small>600x400px</small></span></div>
                     <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kunjungan Edukasi</span></div>
                 </div>
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="/upa/images/KEGIATAN2.jpeg" alt="Kegiatan 2" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/KEGIATAN2.jpeg" alt="Kegiatan 2" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Kegiatan 2<br><small>600x400px</small></span></div>
                     <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Praktek Peternakan</span></div>
                 </div>
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="/upa/images/KEGIATAN3.jpeg" alt="Kegiatan 3" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/KEGIATAN3.jpeg" alt="Kegiatan 3" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Kegiatan 3<br><small>600x400px</small></span></div>
                     <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kegiatan Mahasiswa</span></div>
                 </div>
                 <div class="gallery-item gallery-large" data-aos="zoom-in" data-aos-delay="400">
-                    <img src="/upa/images/KEGIATAN4.jpeg" alt="Kegiatan 4" onerror="this.parentElement.classList.add('placeholder-active');">
+                    <img src="/images/KEGIATAN4.jpeg" alt="Kegiatan 4" onerror="this.parentElement.classList.add('placeholder-active');">
                     <div class="img-placeholder"><i class="fas fa-image"></i><span>Kegiatan 4<br><small>600x400px</small></span></div>
                     <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Produksi Pakan</span></div>
                 </div>
@@ -428,7 +428,7 @@ $activePage = 'home';
     <?php include 'footer.php'; ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="/upa/script.js"></script>
+    <script src="/script.js"></script>
     <script>
     // Loading screen handler - fast dismiss
     (function() {

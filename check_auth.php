@@ -12,9 +12,9 @@ if (isLoggedIn()) {
     $nama = $_SESSION['nama'] ?? 'User';
 
     // Tentukan URL dashboard sesuai role user
-    $dashboardUrl = '/upa/user/profil.php';
-    if ($role === 'admin')   $dashboardUrl = '/upa/admin/index.php';
-    if ($role === 'manager') $dashboardUrl = '/upa/manager/dashboard.php';
+    $dashboardUrl = '/user/profil.php';
+    if ($role === 'admin')   $dashboardUrl = '/admin/index.php';
+    if ($role === 'manager') $dashboardUrl = '/manager/dashboard.php';
 
     echo json_encode([
         'loggedIn'     => true,

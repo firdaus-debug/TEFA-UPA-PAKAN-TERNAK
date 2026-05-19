@@ -839,7 +839,7 @@ $kategoriLabel = [
                         <span class="user-role">Super Admin</span>
                     </div>
                 </div>
-                <a href="/upa/logout.php" class="topbar-logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                <a href="/logout.php" class="topbar-logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
             </div>
         </header>
 

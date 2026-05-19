@@ -5,7 +5,7 @@ var WA_NUMBER = '6285274715625';
 document.addEventListener('DOMContentLoaded', function () {
 
     // Cek status login via AJAX untuk file HTML yang tidak punya PHP
-    fetch('/upa/check_auth.php')
+    fetch('/check_auth.php')
         .then(res => res.json())
         .then(data => {
             if (data.loggedIn) {
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <a href="${data.dashboardUrl}" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: ${bgColor}; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none;">
                             <i class="fas ${icon}"></i> ${label}
                         </a>
-                        <a href="/upa/logout.php" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: #ef4444 !important; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; margin-left: 6px;">
+                        <a href="/logout.php" class="user-nav-btn user-nav-login" style="padding: 6px 16px; border-radius: 9999px; background: #ef4444 !important; color: white; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size: 0.85rem; text-decoration:none; margin-left: 6px;">
                             <i class="fas fa-sign-out-alt"></i> Logout
                         </a>
                     `;

@@ -7,9 +7,9 @@ require_once 'config/User.php';
 
 // Kalau sudah login, langsung arahkan ke halaman yang sesuai
 if (isLoggedIn()) {
-    if (isAdmin()) header('Location: /upa/admin/index.php');
-    elseif (isManager()) header('Location: /upa/manager/dashboard.php');
-    else header('Location: /upa/user/index.php');
+    if (isAdmin()) header('Location: /admin/index.php');
+    elseif (isManager()) header('Location: /manager/dashboard.php');
+    else header('Location: /user/index.php');
     exit;
 }
 
@@ -188,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Banner kiri -->
         <div class="register-banner">
             <div class="banner-icon">
-                <img src="/upa/images/UPA LOGO.png" alt="Logo UPA" onerror="this.style.display='none'">
+                <img src="/images/UPA LOGO.png" alt="Logo UPA" onerror="this.style.display='none'">
             </div>
             <h1 class="banner-title">Daftar ke <span>TEFA</span></h1>
             <p class="banner-desc">Buat akun untuk mengakses layanan TEFA Pakan Ternak Politeknik Negeri Jember</p>

@@ -52,7 +52,7 @@ $page = 'dokumentasi';
                     <div class="doc-grid">
                         <?php foreach ($dokumentasi as $d): ?>
                         <div class="doc-item">
-                            <img src="/upa/<?= htmlspecialchars($d['file_path']) ?>" alt="<?= htmlspecialchars($d['judul']) ?>" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22150%22><rect fill=%22%23e0f2fe%22 width=%22200%22 height=%22150%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%230284c7%22 font-size=%2214%22>No Image</text></svg>'">
+                            <img src="/<?= htmlspecialchars($d['file_path']) ?>" alt="<?= htmlspecialchars($d['judul']) ?>" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22150%22><rect fill=%22%23e0f2fe%22 width=%22200%22 height=%22150%22/><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 fill=%22%230284c7%22 font-size=%2214%22>No Image</text></svg>'">
                             <div class="doc-item-info">
                                 <h4><?= htmlspecialchars($d['judul']) ?></h4>
                                 <span><i class="fas fa-tag"></i> <?= ucfirst($d['kategori']) ?></span><br>
