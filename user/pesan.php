@@ -14,13 +14,13 @@ $msg = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = trim($_POST['nama_pemesan']);
+    $nama    = trim($_POST['nama_pemesan']);
     $telepon = trim($_POST['telepon']);
-    $alamat = trim($_POST['alamat']);
+    $alamat  = trim($_POST['alamat']);
     $catatan = trim($_POST['catatan'] ?? '');
 
     $produk_ids = $_POST['produk_id'] ?? [];
-    $jumlahs = $_POST['jumlah'] ?? [];
+    $jumlahs    = $_POST['jumlah'] ?? [];
 
     if (empty($nama) || empty($telepon) || empty($alamat) || empty($produk_ids)) {
         $_SESSION['msg'] = ['type' => 'error', 'text' => 'Semua field wajib diisi dan pilih minimal 1 produk'];
@@ -28,25 +28,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $kode = generateKodeTransaksi();
-    $totalHarga = 0;
-    $items = [];
+    $kode        = generateKodeTransaksi();
+    $totalHarga  = 0;
+    $items       = [];
 
     foreach ($produk_ids as $i => $pid) {
         $jml = floatval($jumlahs[$i] ?? 0);
         if ($pid && $jml > 0) {
-            $stmt = $pdo->prepare("SELECT * FROM produk WHERE id = ?");
+            $stmt = $pdo->prepare("SELECT * FROM produk WHERE id = ? AND status = 'aktif'");
             $stmt->execute([$pid]);
             $prod = $stmt->fetch();
             if ($prod) {
-                $subtotal = $prod['harga'] * $jml;
+                // Cek apakah stok cukup
+                if ($prod['stok'] < $jml) {
+                    $_SESSION['msg'] = ['type' => 'error', 'text' => 'Stok produk "' . $prod['nama'] . '" tidak mencukupi (tersedia: ' . $prod['stok'] . ' ' . $prod['satuan'] . ')'];
+                    header('Location: pesan.php');
+                    exit;
+                }
+                $subtotal    = $prod['harga'] * $jml;
                 $totalHarga += $subtotal;
                 $items[] = [
-                    'id_produk' => $pid,
-                    'jumlah' => $jml,
-                    'harga_satuan' => $prod['harga'],
-                    'subtotal' => $subtotal,
-                    'nama' => $prod['nama']
+                    'id_produk'   => $pid,
+                    'jumlah'      => $jml,
+                    'harga_satuan'=> $prod['harga'],
+                    'subtotal'    => $subtotal,
+                    'nama'        => $prod['nama'],
+                    'satuan'      => $prod['satuan'],
                 ];
             }
         }
@@ -58,38 +65,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    // Simpan ke database dalam satu transaksi
     $pdo->beginTransaction();
     try {
-        $stmt = $pdo->prepare("INSERT INTO transaksi (kode_transaksi, id_user, nama_pemesan, telepon, alamat, metode_pengiriman, total_harga, catatan) VALUES (?,?,?,?,?,?,?,?)");
+        // Simpan header transaksi dengan status 'pending'
+        // stok_dipotong=1 karena stok langsung dipotong saat user COD submit (reserved stok fisik)
+        $stmt = $pdo->prepare("INSERT INTO transaksi (kode_transaksi, id_user, nama_pemesan, telepon, alamat, metode_pengiriman, total_harga, catatan, status, stok_dipotong) VALUES (?,?,?,?,?,?,?,?,'pending',1)");
         $stmt->execute([$kode, $userData['id'] ?? null, $nama, $telepon, $alamat, 'cod', $totalHarga, $catatan]);
         $transaksiId = $pdo->lastInsertId();
 
         foreach ($items as $item) {
+            // Simpan detail transaksi
             $stmt = $pdo->prepare("INSERT INTO detail_transaksi (id_transaksi, id_produk, jumlah, harga_satuan, subtotal) VALUES (?,?,?,?,?)");
             $stmt->execute([$transaksiId, $item['id_produk'], $item['jumlah'], $item['harga_satuan'], $item['subtotal']]);
+
+            // Kurangi stok produk langsung (reserved untuk COD — stok fisik sudah disiapkan)
+            $pdo->prepare("UPDATE produk SET stok = stok - ? WHERE id = ?")->execute([$item['jumlah'], $item['id_produk']]);
+
+            // Catat mutasi stok keluar
+            $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'keluar', ?, ?, CURDATE())")->execute([$item['id_produk'], $item['jumlah'], 'Pesanan user COD - Kode: ' . $kode]);
         }
 
         $pdo->commit();
 
-        $waMsg = "Halo TEFA, saya ingin memesan:\n\n";
-        $waMsg .= "Kode: $kode\n";
-        $waMsg .= "Nama: $nama\n";
-        $waMsg .= "Telepon: $telepon\n";
-        $waMsg .= "Alamat: $alamat\n\n";
-        $waMsg .= "Detail Pesanan:\n";
+        // Bangun pesan WhatsApp
+        $waMsg  = "*PEMESANAN PRODUK TEFA*\n";
+        $waMsg .= "-----------------------------\n";
+        $waMsg .= "Kode      : $kode\n";
+        $waMsg .= "Nama      : $nama\n";
+        $waMsg .= "No. WA    : $telepon\n";
+        $waMsg .= "Alamat    : $alamat\n";
+        $waMsg .= "-----------------------------\n";
+        $waMsg .= "*Detail Pesanan:*\n";
         foreach ($items as $item) {
-            $waMsg .= "- {$item['nama']} x {$item['jumlah']} = Rp " . number_format($item['subtotal'], 0, ',', '.') . "\n";
+            $waMsg .= "• {$item['nama']} ×{$item['jumlah']} {$item['satuan']} = Rp " . number_format($item['subtotal'], 0, ',', '.') . "\n";
         }
-        $waMsg .= "\nTotal: Rp " . number_format($totalHarga, 0, ',', '.') . "\n";
-        $waMsg .= "Metode: COD\n";
-        if ($catatan) $waMsg .= "Catatan: $catatan\n";
+        $waMsg .= "-----------------------------\n";
+        $waMsg .= "Total     : Rp " . number_format($totalHarga, 0, ',', '.') . "\n";
+        $waMsg .= "Metode    : COD (Cash on Delivery)\n";
+        if ($catatan) $waMsg .= "Catatan   : $catatan\n";
+        $waMsg .= "\n_Dikirim dari website TEFA Pakan Ternak POLIJE_\n";
+        $waMsg .= "_Pesanan sudah tercatat di sistem dengan kode {$kode}_";
 
         $waUrl = "https://wa.me/6285274715625?text=" . urlencode($waMsg);
         header("Location: $waUrl");
         exit;
+
     } catch (Exception $e) {
         $pdo->rollBack();
-        $_SESSION['msg'] = ['type' => 'error', 'text' => 'Gagal membuat pesanan'];
+        $_SESSION['msg'] = ['type' => 'error', 'text' => 'Gagal membuat pesanan: ' . $e->getMessage()];
         header('Location: pesan.php');
         exit;
     }
@@ -338,66 +362,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             var container = document.getElementById('product-rows');
             var first = container.querySelector('.product-row');
             var clone = first.cloneNode(true);
-            clone.querySelectorAll('select').forEach(function(s) {
-                s.selectedIndex = 0;
-            });
-            clone.querySelectorAll('input').forEach(function(i) {
-                i.value = 1;
-            });
+            clone.querySelectorAll('select').forEach(function(s) { s.selectedIndex = 0; });
+            clone.querySelectorAll('input').forEach(function(i) { i.value = 1; });
             clone.querySelector('.remove-row').style.visibility = 'visible';
             container.appendChild(clone);
         }
 
-        // Override form submit — langsung ke WhatsApp tanpa butuh database
+        // Validasi form sebelum submit ke PHP — JANGAN intercept dengan e.preventDefault()!
         document.getElementById('orderForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            var nama = this.querySelector('[name="nama_pemesan"]').value.trim();
+            var nama    = this.querySelector('[name="nama_pemesan"]').value.trim();
             var telepon = this.querySelector('[name="telepon"]').value.trim();
-            var alamat = this.querySelector('[name="alamat"]').value.trim();
-            var catatan = this.querySelector('[name="catatan"]').value.trim();
+            var alamat  = this.querySelector('[name="alamat"]').value.trim();
 
             if (!nama || !telepon || !alamat) {
+                e.preventDefault();
                 alert('Harap isi Nama, No. WhatsApp, dan Alamat terlebih dahulu.');
                 return;
             }
 
-            // Kumpulkan produk yang dipilih
             var produkSelects = this.querySelectorAll('[name="produk_id[]"]');
-            var jumlahInputs = this.querySelectorAll('[name="jumlah[]"]');
-            var itemLines = '';
             var adaProduk = false;
-
-            produkSelects.forEach(function(sel, idx) {
-                var optionText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-                var jumlah = jumlahInputs[idx] ? jumlahInputs[idx].value : '1';
-                if (sel.value && optionText && optionText !== '-- Pilih Produk --') {
-                    itemLines += '• ' + optionText.split(' - ')[0] + ' x' + jumlah + ' unit\n';
-                    adaProduk = true;
-                }
+            produkSelects.forEach(function(sel) {
+                if (sel.value) adaProduk = true;
             });
 
             if (!adaProduk) {
+                e.preventDefault();
                 alert('Pilih minimal 1 produk terlebih dahulu.');
                 return;
             }
 
-            var msg = '*PEMESANAN PRODUK TEFA*\n';
-            msg += '-----------------------------\n';
-            msg += 'Nama       : ' + nama + '\n';
-            msg += 'No. WA     : ' + telepon + '\n';
-            msg += 'Alamat     : ' + alamat + '\n';
-            msg += '-----------------------------\n';
-            msg += '*Detail Pesanan:*\n' + itemLines;
-            if (catatan) {
-                msg += '-----------------------------\n';
-                msg += 'Catatan    : ' + catatan + '\n';
-            }
-            msg += '-----------------------------\n';
-            msg += 'Metode     : COD (Cash on Delivery)\n';
-            msg += '\n_Dikirim dari website TEFA Pakan Ternak POLIJE_';
-
-            window.location.href = 'https://wa.me/6285274715625?text=' + encodeURIComponent(msg);
+            // Tampilkan loading — form akan submit ke PHP secara normal
+            var btn = this.querySelector('.order-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses pesanan...';
+            btn.disabled = true;
         });
     </script>
 </body>

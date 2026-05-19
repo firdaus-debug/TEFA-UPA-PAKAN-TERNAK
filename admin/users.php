@@ -1,47 +1,43 @@
 <?php
-// Load database, auth, dan class User
 require_once '../config/database.php';
 require_once '../config/auth.php';
 require_once '../config/User.php';
-requireAdmin(); // Hanya admin yang boleh akses
+requireAdmin();
 
 /** @var PDO $pdo */
-$user      = getUserData(); // Data admin yang sedang login
-$page      = 'users';       // Penanda menu aktif di sidebar
-$msg       = $_SESSION['msg'] ?? null; // Pesan notifikasi
+$user      = getUserData();
+$page      = 'users';
+$msg       = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-$userModel = new User($pdo); // Inisialisasi model User
-$action    = $_GET['action'] ?? 'list'; // Aksi yang dilakukan
+$userModel = new User($pdo);
+$action    = $_GET['action'] ?? 'list';
 
-// ── Handle: Hapus User ────────────────────────────────────────────
-// Tidak boleh hapus diri sendiri (id user login = id target)
+// Hapus user, tapi admin tidak bisa hapus akunnya sendiri
 if ($action === 'hapus' && !empty($_GET['id']) && (int)$_GET['id'] !== $user['id']) {
     $targetId = (int)$_GET['id'];
-    $target   = $userModel->findById($targetId); // Cari user yang mau dihapus
+    $target   = $userModel->findById($targetId);
     if ($target) {
-        $userModel->delete($targetId); // Hapus dari database
+        $userModel->delete($targetId);
         $_SESSION['msg'] = ['type' => 'success', 'text' => "User '{$target['nama']}' berhasil dihapus"];
     }
     header('Location: users.php');
     exit;
 }
 
-// ── Handle: Ubah Role ─────────────────────────────────────────────
-// Admin bisa mengubah role user lain (kecuali dirinya sendiri)
+// Ubah role user lain, admin tidak bisa ubah role dirinya sendiri
 if ($action === 'ubah-role' && !empty($_GET['id']) && !empty($_GET['role']) && (int)$_GET['id'] !== $user['id']) {
     $targetId = (int)$_GET['id'];
     $newRole  = $_GET['role'];
     if (in_array($newRole, ['user', 'admin', 'manager'])) {
-        $userModel->update($targetId, ['role' => $newRole]); // Update role di database
+        $userModel->update($targetId, ['role' => $newRole]);
         $_SESSION['msg'] = ['type' => 'success', 'text' => "Role berhasil diubah ke " . ucfirst($newRole)];
     }
     header('Location: users.php');
     exit;
 }
 
-// ── Ambil data lengkap ────────────────────────────────────────────
-// Coba ambil data user beserta info login terakhir dari tabel login_activity
+// Ambil semua user beserta waktu login terakhir dari login_activity
 try {
     $list = $pdo->query("
         SELECT u.*,
@@ -50,15 +46,15 @@ try {
         FROM users u
         LEFT JOIN (
             SELECT user_id,
-                   MAX(created_at) AS last_login_time, -- Waktu login terakhir
-                   COUNT(*) AS login_count              -- Total login
+                   MAX(created_at) AS last_login_time,
+                   COUNT(*) AS login_count
             FROM login_activity
             GROUP BY user_id
         ) la ON u.id = la.user_id
         ORDER BY u.role ASC, u.created_at DESC
     ")->fetchAll();
 } catch (Exception $e) {
-    // Fallback jika tabel login_activity belum ada
+    // Fallback kalau tabel login_activity belum ada
     $list = $userModel->getAll();
     foreach ($list as &$u) {
         $u['last_login_time'] = $u['last_login'] ?? null;
@@ -66,13 +62,13 @@ try {
     }
 }
 
-// ── Statistik ringkasan ───────────────────────────────────────────
-$totalUsers   = count($list); // Total semua user
+// Hitung jumlah user per role
+$totalUsers   = count($list);
 $countAdmin   = count(array_filter($list, fn($u) => $u['role'] === 'admin'));
 $countManager = count(array_filter($list, fn($u) => $u['role'] === 'manager'));
 $countUser    = count(array_filter($list, fn($u) => $u['role'] === 'user'));
 
-// Ambil 10 aktivitas login terbaru untuk panel samping
+// Ambil 10 login terbaru untuk ditampilkan di panel samping
 try {
     $recentLogins = $pdo->query("
         SELECT la.*, u.nama, u.email, u.role
@@ -82,10 +78,10 @@ try {
         LIMIT 10
     ")->fetchAll();
 } catch (Exception $e) {
-    $recentLogins = []; // Kosong jika tabel belum ada
+    $recentLogins = [];
 }
 
-// Filter tampilan berdasarkan role yang dipilih
+// Filter daftar user berdasarkan role yang dipilih
 $filterRole = $_GET['filter'] ?? '';
 if ($filterRole && in_array($filterRole, ['admin', 'manager', 'user'])) {
     $list = array_filter($list, fn($u) => $u['role'] === $filterRole);

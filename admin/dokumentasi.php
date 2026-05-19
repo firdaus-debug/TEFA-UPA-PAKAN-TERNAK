@@ -14,7 +14,7 @@ $page = 'dokumentasi';
 $msg  = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// ── Handle Upload ─────────────────────────────────────────────────
+// ── Handle Upload 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_upload'])) {
     $judul    = trim($_POST['judul'] ?? '');
     $kategori = $_POST['kategori'] ?? 'kegiatan';
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_upload'])) {
     exit;
 }
 
-// ── Handle Hapus ──────────────────────────────────────────────────
+// ── Handle Hapus 
 if (isset($_GET['action']) && $_GET['action'] === 'hapus' && !empty($_GET['id'])) {
     $docId = (int)$_GET['id'];
     $doc = $pdo->prepare("SELECT * FROM dokumentasi WHERE id = ?");

@@ -5,7 +5,7 @@ require_once 'config/User.php';
 
 /** @var PDO $pdo */
 
-// Jika sudah login, redirect ke dashboard masing-masing
+// Kalau sudah login, langsung arahkan ke halaman yang sesuai
 if (isLoggedIn()) {
     if (isAdmin()) header('Location: /upa/admin/index.php');
     elseif (isManager()) header('Location: /upa/manager/dashboard.php');
@@ -16,14 +16,14 @@ if (isLoggedIn()) {
 $error   = '';
 $success = '';
 
-// Proses form registrasi saat submit — HANYA sebagai User
+// Proses registrasi hanya bisa daftar sebagai user biasa
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama       = trim($_POST['nama'] ?? '');
     $email      = trim($_POST['email'] ?? '');
     $password   = $_POST['password'] ?? '';
     $konfirmasi = $_POST['konfirmasi_password'] ?? '';
     $telepon    = trim($_POST['telepon'] ?? '');
-    $role       = 'user'; // Registrasi publik HANYA sebagai user
+    $role       = 'user';
 
     if (empty($nama) || empty($email) || empty($password)) {
         $error = 'Nama, email, dan password wajib diisi';

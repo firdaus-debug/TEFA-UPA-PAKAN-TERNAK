@@ -1,25 +1,24 @@
 <?php
-// Load koneksi database dan paksa akses hanya untuk admin
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireAdmin();
 
-$pdo = Database::getInstance()->getConnection(); // Ambil koneksi PDO
+$pdo = Database::getInstance()->getConnection();
 
-$user   = getUserData(); // Data admin yang login
-$page   = 'produksi';    // Penanda menu aktif di sidebar
-$action = $_GET['action'] ?? 'list'; // Aksi: list / tambah / edit / hapus
+$user   = getUserData();
+$page   = 'produksi';
+$action = $_GET['action'] ?? 'list';
 $msg    = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// === TAMBAH CATATAN PRODUKSI BARU ===
+// Proses tambah catatan produksi baru
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'tambah') {
-    $id_produk        = intval($_POST['id_produk']);          // ID produk yang diproduksi
-    $tanggal_produksi = $_POST['tanggal_produksi'];          // Tanggal produksi
-    $jumlah_produksi  = floatval($_POST['jumlah_produksi']); // Jumlah produksi (kg)
+    $id_produk        = intval($_POST['id_produk']);
+    $tanggal_produksi = $_POST['tanggal_produksi'];
+    $jumlah_produksi  = floatval($_POST['jumlah_produksi']);
     $catatan          = trim($_POST['catatan']);
 
-    // Kumpulkan daftar bahan baku yang digunakan
+    // Kumpulkan bahan baku yang dipakai
     $bahan_list = [];
     if (!empty($_POST['bahan_id'])) {
         foreach ($_POST['bahan_id'] as $i => $bid) {
@@ -30,28 +29,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'tambah') {
         }
     }
 
-    // Simpan semua perubahan dalam satu transaksi database
+    // Simpan produksi, update stok, dan kurangi bahan dalam satu transaction
     $pdo->beginTransaction();
     try {
-        // Simpan catatan produksi (bahan_digunakan disimpan dalam format JSON)
+        // Simpan catatan produksi, bahan disimpan dalam format JSON
         $stmt = $pdo->prepare("INSERT INTO produksi (id_produk, tanggal_produksi, jumlah_produksi, bahan_digunakan, catatan, created_by) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([$id_produk, $tanggal_produksi, $jumlah_produksi, json_encode($bahan_list), $catatan, $user['id']]);
 
         // Tambah stok produk sesuai hasil produksi
         $pdo->prepare("UPDATE produk SET stok = stok + ? WHERE id = ?")->execute([$jumlah_produksi, $id_produk]);
 
-        // Catat mutasi stok produk masuk
+        // Catat mutasi stok masuk
         $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'masuk', ?, 'Hasil produksi', ?)")->execute([$id_produk, $jumlah_produksi, $tanggal_produksi]);
 
-        // Kurangi stok setiap bahan baku yang digunakan
+        // Kurangi stok bahan baku yang dipakai
         foreach ($bahan_list as $bahan) {
             $pdo->prepare("UPDATE stok_bahan SET jumlah = jumlah - ? WHERE id = ?")->execute([$bahan['jumlah'], $bahan['id']]);
         }
 
-        $pdo->commit(); // Simpan semua perubahan
+        $pdo->commit();
         $_SESSION['msg'] = ['type' => 'success', 'text' => 'Produksi berhasil dicatat. Stok produk bertambah ' . $jumlah_produksi . ' kg, bahan baku berkurang otomatis.'];
     } catch (Exception $e) {
-        $pdo->rollBack(); // Batalkan semua jika ada error
+        $pdo->rollBack();
         $_SESSION['msg'] = ['type' => 'error', 'text' => 'Gagal: ' . $e->getMessage()];
     }
     header('Location: produksi.php');
@@ -138,11 +137,11 @@ if ($action === 'hapus' && isset($_GET['id'])) {
 
 // Ambil daftar produksi beserta nama produk
 $produksiList  = $pdo->query("SELECT pr.*, p.nama as nama_produk FROM produksi pr JOIN produk p ON pr.id_produk = p.id ORDER BY pr.tanggal_produksi DESC")->fetchAll();
-// Ambil daftar produk aktif untuk dropdown
+// Ambil produk aktif untuk dropdown form
 $produkOptions = $pdo->query("SELECT id, nama FROM produk WHERE status='aktif' ORDER BY nama")->fetchAll();
-// Ambil daftar bahan baku untuk dropdown
+// Ambil bahan baku untuk dropdown form
 $bahanOptions  = $pdo->query("SELECT id, nama_bahan, jumlah, satuan FROM stok_bahan ORDER BY nama_bahan")->fetchAll();
-// Buat mapping id bahan => nama bahan untuk tampilan tabel
+// Buat mapping id bahan ke nama bahan untuk tampilan di tabel
 $bahanMap = [];
 foreach($bahanOptions as $bo) {
     $bahanMap[$bo['id']] = $bo['nama_bahan'] . ' (' . $bo['satuan'] . ')';

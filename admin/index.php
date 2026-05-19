@@ -1,40 +1,39 @@
 <?php
-// Load koneksi database dan paksa akses hanya untuk admin
 require_once '../config/database.php';
 require_once '../config/auth.php';
-requireAdmin(); // Redirect ke login jika bukan admin
+requireAdmin();
 
 /** @var PDO $pdo */
 
-// === STAT CARDS: Ambil angka-angka ringkasan untuk kartu statistik ===
-$totalProduk     = $pdo->query("SELECT COUNT(*) FROM produk")->fetchColumn(); // Total semua produk
-$totalMitra      = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='aktif'")->fetchColumn(); // Mitra aktif
-$totalTransaksi  = $pdo->query("SELECT COUNT(*) FROM transaksi")->fetchColumn(); // Semua transaksi
-$totalPending    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='pending'")->fetchColumn(); // Pesanan menunggu
-$totalUser       = $pdo->query("SELECT COUNT(*) FROM users WHERE role='user'")->fetchColumn(); // Jumlah user
-$totalPendapatan = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai'")->fetchColumn(); // Total pendapatan
-$totalDiproses   = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='diproses'")->fetchColumn(); // Sedang diproses
-$totalSelesai    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='selesai'")->fetchColumn(); // Sudah selesai
-$totalDibatalkan = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='dibatalkan'")->fetchColumn(); // Dibatalkan
-$totalDikirim    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='dikirim'")->fetchColumn(); // Dalam pengiriman
+// Ambil data statistik untuk kartu ringkasan di dashboard
+$totalProduk     = $pdo->query("SELECT COUNT(*) FROM produk")->fetchColumn();
+$totalMitra      = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='aktif'")->fetchColumn();
+$totalTransaksi  = $pdo->query("SELECT COUNT(*) FROM transaksi")->fetchColumn();
+$totalPending    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='pending'")->fetchColumn();
+$totalUser       = $pdo->query("SELECT COUNT(*) FROM users WHERE role='user'")->fetchColumn();
+$totalPendapatan = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai'")->fetchColumn();
+$totalDiproses   = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='diproses'")->fetchColumn();
+$totalSelesai    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='selesai'")->fetchColumn();
+$totalDibatalkan = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='dibatalkan'")->fetchColumn();
+$totalDikirim    = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='dikirim'")->fetchColumn();
 
-// Periode bulan ini dan bulan lalu untuk perbandingan
-$bln   = date('Y-m');  // Format: 2026-05
-$blnLL = date('Y-m', strtotime('-1 month')); // Bulan lalu
-$trxBln   = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE DATE_FORMAT(created_at,'%Y-%m')='$bln'")->fetchColumn(); // Transaksi bulan ini
-$trxBlnLL = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE DATE_FORMAT(created_at,'%Y-%m')='$blnLL'")->fetchColumn(); // Transaksi bulan lalu
-$pdpBln   = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai' AND DATE_FORMAT(created_at,'%Y-%m')='$bln'")->fetchColumn(); // Pendapatan bulan ini
-$pdpBlnLL = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai' AND DATE_FORMAT(created_at,'%Y-%m')='$blnLL'")->fetchColumn(); // Pendapatan bulan lalu
+// Ambil data bulan ini dan bulan lalu untuk perbandingan pertumbuhan
+$bln   = date('Y-m');
+$blnLL = date('Y-m', strtotime('-1 month'));
+$trxBln   = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE DATE_FORMAT(created_at,'%Y-%m')='$bln'")->fetchColumn();
+$trxBlnLL = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE DATE_FORMAT(created_at,'%Y-%m')='$blnLL'")->fetchColumn();
+$pdpBln   = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai' AND DATE_FORMAT(created_at,'%Y-%m')='$bln'")->fetchColumn();
+$pdpBlnLL = $pdo->query("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE status='selesai' AND DATE_FORMAT(created_at,'%Y-%m')='$blnLL'")->fetchColumn();
 
-// Fungsi hitung pertumbuhan persentase (growth rate) dibanding bulan lalu
+// Hitung persentase pertumbuhan dibanding bulan lalu
 function gr($now, $old) {
-    if ($old == 0) return $now > 0 ? 100 : 0; // Hindari pembagian nol
+    if ($old == 0) return $now > 0 ? 100 : 0;
     return round((($now - $old) / $old) * 100, 1);
 }
-$grTrx = gr($trxBln, $trxBlnLL); // Pertumbuhan transaksi
-$grPdp = gr($pdpBln, $pdpBlnLL); // Pertumbuhan pendapatan
+$grTrx = gr($trxBln, $trxBlnLL);
+$grPdp = gr($pdpBln, $pdpBlnLL);
 
-// Data transaksi 6 bulan terakhir untuk chart bar
+// Data grafik transaksi 6 bulan terakhir
 $grafikTrx = $pdo->query("
     SELECT DATE_FORMAT(created_at,'%Y-%m') as bln,
            SUM(CASE WHEN status='selesai' THEN 1 ELSE 0 END) as selesai,
@@ -46,7 +45,7 @@ $grafikTrx = $pdo->query("
     ORDER BY bln ASC
 ")->fetchAll();
 
-// Data produksi 6 bulan terakhir untuk chart line
+// Data grafik produksi 6 bulan terakhir
 $grafikProduksi = $pdo->query("
     SELECT DATE_FORMAT(tanggal_produksi,'%Y-%m') as bln,
            COALESCE(SUM(jumlah_produksi),0) as total_kg
@@ -56,7 +55,7 @@ $grafikProduksi = $pdo->query("
     ORDER BY bln ASC
 ")->fetchAll();
 
-// Data pendapatan 6 bulan terakhir untuk chart
+// Data grafik pendapatan 6 bulan terakhir
 $grafikPendapatan = $pdo->query("
     SELECT DATE_FORMAT(created_at,'%Y-%m') as bln,
            COALESCE(SUM(total_harga),0) as total
@@ -66,37 +65,36 @@ $grafikPendapatan = $pdo->query("
     ORDER BY bln ASC
 ")->fetchAll();
 
-// Target produksi bulan ini (dalam kg)
-$targetBulan = 5000; // Target statis: 5000 kg
+// Target produksi per bulan dan progres bulan ini
+$targetBulan = 5000;
 $produksiBln = $pdo->query("SELECT COALESCE(SUM(jumlah_produksi),0) FROM produksi WHERE DATE_FORMAT(tanggal_produksi,'%Y-%m')='$bln'")->fetchColumn();
-$sisaTarget  = max(0, $targetBulan - $produksiBln); // Sisa target yang belum tercapai
-$pctTarget   = min(round(($produksiBln / $targetBulan) * 100), 100); // Persentase pencapaian
+$sisaTarget  = max(0, $targetBulan - $produksiBln);
+$pctTarget   = min(round(($produksiBln / $targetBulan) * 100), 100);
 
-// Distribusi produk aktif berdasarkan kategori
+// Distribusi stok produk aktif berdasarkan kategori
 $distribusiProduk = $pdo->query("
     SELECT kategori, COUNT(*) as jumlah, COALESCE(SUM(stok),0) as total_stok
     FROM produk WHERE status='aktif'
     GROUP BY kategori
 ")->fetchAll();
 
-// 6 transaksi terbaru untuk tabel dashboard
+// Ambil 6 transaksi terbaru untuk ditampilkan di tabel
 $transaksiTerbaru = $pdo->query("
     SELECT t.*, u.nama as nama_user
     FROM transaksi t LEFT JOIN users u ON t.id_user = u.id
     ORDER BY t.created_at DESC LIMIT 6
 ")->fetchAll();
 
-// Produk dengan stok rendah (di bawah 100 unit)
+// Produk dengan stok di bawah 100 unit (peringatan)
 $stokRendah  = $pdo->query("SELECT * FROM produk WHERE stok < 100 AND status='aktif' ORDER BY stok ASC LIMIT 5")->fetchAll();
-// Bahan baku dengan stok rendah (di bawah 200 kg)
+// Bahan baku dengan stok di bawah 200 kg (peringatan)
 $bahanRendah = $pdo->query("SELECT * FROM stok_bahan WHERE jumlah < 200 ORDER BY jumlah ASC LIMIT 4")->fetchAll();
 
-// Data user yang sedang login
 $user = getUserData();
-$page = 'dashboard'; // Penanda halaman aktif untuk sidebar
-$monthNames = ['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; // Label bulan
+$page = 'dashboard';
+$monthNames = ['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
-// Mapping kode kategori ke label yang mudah dibaca
+// Daftar label kategori produk
 $kategoriLabel = [
     'sapi_perah'    => 'Sapi Perah',
     'sapi_potong'   => 'Sapi Potong',
@@ -117,7 +115,7 @@ $kategoriLabel = [
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <link rel="stylesheet" href="admin-style.css?v=<?= filemtime(__DIR__.'/admin-style.css') ?>">
     <style>
-        /* ── TOP PROGRESS BAR ─────────────────────── */
+        /* ── TOP PROGRESS BAR  */
         #page-progress {
             position: fixed; top:0; left:0; z-index:9999;
             height: 3px; width: 0;
@@ -133,7 +131,7 @@ $kategoriLabel = [
             100% { background-position: 300% 50%; }
         }
 
-        /* ── SKELETON SHIMMER ─────────────────────── */
+        /* ── SKELETON SHIMMER  */
         .skeleton-chart {
             height: 248px; border-radius: 10px;
             background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
@@ -155,7 +153,7 @@ $kategoriLabel = [
         .chart-canvas-wrap { display:none; }
         .chart-canvas-wrap.loaded { display:block; }
 
-        /* ── PROGRESS RING on chart cards ────────────── */
+        /* ── PROGRESS RING on chart cards  */
         .card-progress-ring {
             display: flex; align-items: center; gap: 8px;
         }
@@ -176,7 +174,7 @@ $kategoriLabel = [
             color: var(--text-1); min-width: 30px;
         }
         /* ============================================================
-           ADMIN DASHBOARD v3 — Vibrant Colorful Edition
+           ADMIN DASHBOARD  Vibrant Colorful Edition
         ============================================================ */
         :root {
             --teal:      #0d9488; --teal-l: #14b8a6; --teal-bg: #ccfbf1;
@@ -202,7 +200,7 @@ $kategoriLabel = [
         body { background: var(--bg); }
         .admin-content { padding: 28px 32px 56px; }
 
-        /* ── WELCOME BANNER ────────────────────────── */
+        /* ── WELCOME BANNER  */
         .welcome-banner {
             background: linear-gradient(135deg, #064e47 0%, #0d9488 50%, #14b8a6 100%);
             border-radius: var(--radius);
@@ -277,7 +275,7 @@ $kategoriLabel = [
             margin-top: 4px;
         }
 
-        /* ── KPI CARDS ────────────────────────────── */
+        /* ── KPI CARDS  */
         .kpi-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -374,7 +372,7 @@ $kategoriLabel = [
         }
         .kpi-link:hover { background: rgba(255,255,255,0.32); }
 
-        /* ── CHART ROW ────────────────────────────── */
+        /* ── CHART ROW  */
         .chart-row {
             display: grid;
             grid-template-columns: 1.8fr 1fr;
@@ -456,7 +454,7 @@ $kategoriLabel = [
         .ts-num  { font-size: 1rem; font-weight: 800; color: var(--text-1); }
         .ts-label { font-size: 0.68rem; color: var(--text-3); font-weight:600; }
 
-        /* ── TRANSAKSI TABLE ──────────────────────── */
+        /* ── TRANSAKSI TABLE  */
         .table-section {
             background: var(--white);
             border-radius: var(--radius);
@@ -554,7 +552,7 @@ $kategoriLabel = [
         }
         .act-a:hover { background: var(--sky); color: #fff; }
 
-        /* ── BOTTOM 3-COL ─────────────────────────── */
+        /* ── BOTTOM 3-COL  */
         .bottom-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -626,7 +624,7 @@ $kategoriLabel = [
         .mini-empty i { font-size: 1.6rem; opacity:0.3; margin-bottom:6px; display:block; }
         .mini-empty span { font-size: 0.78rem; }
 
-        /* ── TOPBAR EXTRAS ─────────────────────────── */
+        /* ── TOPBAR EXTRAS  */
         .topbar-title  { font-size: 1.2rem; font-weight: 800; color: var(--text-1); }
         .topbar-date {
             display: flex; align-items: center; gap: 7px;
@@ -637,7 +635,7 @@ $kategoriLabel = [
             font-size: 0.76rem; color: #047857; font-weight: 600;
         }
 
-        /* ── CHART LEGEND ─────────────────────────── */
+        /* ── CHART LEGEND  */
         .chart-legend {
             display: flex; gap: 14px; flex-wrap: wrap;
             padding: 0 22px 14px;
@@ -648,7 +646,7 @@ $kategoriLabel = [
         }
         .cl-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-        /* ── KPI counter flash ───────────────────── */
+        /* ── KPI counter flash  */
         @keyframes kpiPop {
             0%   { transform: scale(1); }
             40%  { transform: scale(1.08); }
@@ -656,7 +654,7 @@ $kategoriLabel = [
         }
         .kpi-num.popping { animation: kpiPop 0.4s ease; }
 
-        /* ── ANIMATIONS ──────────────────────────── */
+        /* ── ANIMATIONS  */
         @keyframes fadeUp {
             from { opacity:0; transform:translateY(16px); }
             to   { opacity:1; transform:translateY(0); }
@@ -701,7 +699,7 @@ $kategoriLabel = [
         @media (max-width: 768px) {
             .admin-content   { padding: 12px 12px 72px; }
 
-            /* Welcome banner */
+            /* Selamat datang banner */
             .welcome-banner  { padding: 18px 18px; flex-direction: column; gap: 0; }
             .wb-title        { font-size: 1.25rem; }
             .wb-sub          { font-size: 0.75rem; }
@@ -725,7 +723,7 @@ $kategoriLabel = [
             .skeleton-chart  { height: 200px; margin: 12px 14px 16px; }
             .skeleton-chart-sm { height: 180px; margin: 12px 14px 16px; }
 
-            /* Progress ring — shrink on mobile */
+            /* Progress ring —  on mobile */
             .ring-svg        { width: 28px; height: 28px; }
             .card-progress-ring { gap: 5px; }
             .ring-label      { display: none; }
@@ -922,7 +920,7 @@ $kategoriLabel = [
                     <a href="produk.php" class="kpi-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
                 </div>
 
-            </div><!-- /kpi-row -->
+            </div>
 
             <!-- ══ CHART ROW 1: Transaksi 6 Bln + Target Produksi ══ -->
             <div class="chart-row">
@@ -1001,7 +999,7 @@ $kategoriLabel = [
                     </div>
                 </div>
 
-            </div><!-- /chart-row -->
+            </div>
 
             <!-- ══ CHART ROW 2: Produksi Bulanan + Status Distribusi ══ -->
             <div class="chart-row-2">
@@ -1075,10 +1073,10 @@ $kategoriLabel = [
                             <?php endforeach; ?>
                         </div>
                     </div>
-                    </div><!-- /chart-canvas-wrap -->
+                    </div>
                 </div>
 
-            </div><!-- /chart-row-2 -->
+            </div>
 
             <!-- ══ PESANAN TERBARU TABLE ══ -->
             <div class="table-section">
@@ -1288,7 +1286,7 @@ $kategoriLabel = [
 //  TEFA ADMIN DASHBOARD — Progress & Animation Engine
 // ════════════════════════════════════════════════════
 
-// ── SIDEBAR TOGGLE ──────────────────────────────────
+// ── SIDEBAR TOGGLE 
 const sidebarToggle  = document.getElementById('sidebarToggle');
 const sidebar        = document.getElementById('sidebar');
 const sidebarClose   = document.getElementById('sidebarClose');
@@ -1309,7 +1307,7 @@ if (sidebarToggle)  sidebarToggle.addEventListener('click',  openSidebar);
 if (sidebarClose)   sidebarClose.addEventListener('click',   closeSidebar);
 if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
 
-// ── SEARCH TABLE ────────────────────────────────────
+// ── SEARCH TABLE 
 function filterTable() {
     const q = document.getElementById('searchInput').value.toLowerCase();
     document.querySelectorAll('#recentTable tbody tr').forEach(tr => {
@@ -1446,13 +1444,12 @@ function revealChart({ skel, wrap, delay, build }) {
                 wrapEl.style.opacity = '1';
                 wrapEl.style.transform = 'translateY(0)';
             });
-            // Build chart after reveal
             setTimeout(build, 100);
         }, 350);
     }, delay);
 }
 
-// ── DATA FROM PHP ────────────────────────────────────
+// ── DATA FROM PHP ──
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.font.size   = 11;
 
@@ -1673,16 +1670,11 @@ function buildDistChart() {
 // ══════════════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', () => {
 
-    // A. Count-ups start immediately
     runCountUps(200);
 
-    // B. Progress rings animate after 300ms
     animateRings(300);
 
-    // C. Each chart skeleton → chart reveal in sequence
     chartSequence.forEach(revealChart);
-
-    // D. Mini progress bars animate
     setTimeout(() => {
         document.querySelectorAll('.mi-fill').forEach((el, i) => {
             const targetW = el.style.width;
@@ -1694,7 +1686,6 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }, 400);
 
-    // E. WB stats quick count-up
     document.querySelectorAll('.wb-stat-num').forEach((el, i) => {
         const orig = el.textContent.trim();
         const num  = parseFloat(orig.replace(/[^0-9.]/g, '')) || 0;

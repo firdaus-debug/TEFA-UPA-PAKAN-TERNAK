@@ -1,10 +1,9 @@
 <?php
-// Load koneksi database, fungsi auth, dan class User
 require_once 'config/database.php';
 require_once 'config/auth.php';
 require_once 'config/User.php';
 
-// Jika sudah login, langsung redirect ke dashboard sesuai role
+// Kalau sudah login, langsung arahkan ke dashboard sesuai role
 if (isLoggedIn()) {
     if (isAdmin()) {
         header('Location: /upa/admin/index.php');
@@ -16,38 +15,38 @@ if (isLoggedIn()) {
     exit;
 }
 
-$error = ''; // Variabel untuk menampung pesan error login
+$error = '';
 
-// Proses form login saat tombol submit ditekan
+// Proses form login waktu tombol submit ditekan
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // Validasi: email dan password tidak boleh kosong
+    // Cek kalau email atau password masih kosong
     if (empty($email) || empty($password)) {
         $error = 'Email dan password harus diisi';
     } else {
-        $userModel = new User($pdo); // Buat objek User dengan koneksi database
-        $user = $userModel->findByEmail($email); // Cari user di database berdasarkan email
+        $userModel = new User($pdo);
+        $user = $userModel->findByEmail($email);
 
-        // Cek apakah user ditemukan dan password cocok
+        // Verifikasi email dan password cocok atau tidak
         if ($user && $userModel->verifyPassword($password, $user['password'])) {
-            // Simpan data user ke sesi
+            // Simpan info user ke session
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['nama']    = $user['nama'];
             $_SESSION['email']   = $user['email'];
             $_SESSION['role']    = $user['role'];
 
-            // Catat aktivitas login ke database
+            // Catat log login, kalau gagal tetap lanjut
             try {
-                $ip        = $_SERVER['REMOTE_ADDR'] ?? '';       // IP address user
-                $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';   // Info browser user
+                $ip        = $_SERVER['REMOTE_ADDR'] ?? '';
+                $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
                 $userModel->recordLogin($user['id'], $ip, $userAgent);
             } catch (Exception $e) {
-                // Tabel mungkin belum ada, biarkan login tetap berjalan
+                // Abaikan kalau tabel login_activity belum ada
             }
 
-            // Redirect ke dashboard sesuai role user
+            // Arahkan ke halaman yang sesuai dengan role
             if ($user['role'] === 'admin') {
                 header('Location: /upa/admin/index.php');
             } elseif ($user['role'] === 'manager') {
@@ -57,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             exit;
         } else {
-            $error = 'Email atau password salah'; // Login gagal
+            $error = 'Email atau password salah';
         }
     }
 }
@@ -299,26 +298,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 Belum punya akun? <a href="register.php">Daftar di sini</a>
             </div>
             <div class="demo-info">
-                <h4><i class="fas fa-info-circle"></i> Demo Account</h4>
+                <h4><i class="fas fa-info-circle"></i> Informasi Sistem</h4>
                 <p>
-                    Admin: <code>admin@tefa.ac.id</code> / <code>password</code><br>
-                    Manager: <code>manager@tefa.ac.id</code> / <code>password</code><br>
-                    User: <code>user@tefa.ac.id</code> / <code>password</code>
+                    Sistem Informasi TEFA Pakan Ternak<br>
+                    Politeknik Negeri Jember
                 </p>
             </div>
         </div>
     </div>
     <script>
-    // Toggle tampilkan/sembunyikan password saat ikon mata diklik
+    // Fungsi buat tampilkan atau sembunyikan password
     function togglePassword() {
         var p = document.getElementById('password');
         var i = document.querySelector('.password-toggle i');
         if (p.type === 'password') {
-            p.type = 'text';                     // Tampilkan password
-            i.className = 'fas fa-eye-slash';    // Ganti ikon jadi mata dicoret
+            p.type = 'text';
+            i.className = 'fas fa-eye-slash';
         } else {
-            p.type = 'password';                 // Sembunyikan password
-            i.className = 'fas fa-eye';          // Kembalikan ikon mata
+            p.type = 'password';
+            i.className = 'fas fa-eye';
         }
     }
     </script>

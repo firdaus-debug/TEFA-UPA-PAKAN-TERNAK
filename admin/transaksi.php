@@ -1,43 +1,73 @@
 <?php
-// Load koneksi database dan paksa hanya admin yang bisa akses
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireAdmin();
 
-$pdo = Database::getInstance()->getConnection(); // Ambil koneksi PDO
+$pdo = Database::getInstance()->getConnection();
 
-$user   = getUserData(); // Data admin yang sedang login
-$page   = 'transaksi';   // Penanda menu aktif di sidebar
-$action = $_GET['action'] ?? 'list'; // Aksi yang dilakukan: list / detail / tambah / laporan
-$id     = $_GET['id'] ?? null;       // ID transaksi yang dipilih
-$msg    = $_SESSION['msg'] ?? null;  // Pesan notifikasi dari aksi sebelumnya
-unset($_SESSION['msg']); // Hapus pesan setelah dibaca agar tidak tampil berulang
+$user   = getUserData();
+$page   = 'transaksi';
+$action = $_GET['action'] ?? 'list';
+$id     = $_GET['id'] ?? null;
+$msg    = $_SESSION['msg'] ?? null;
+unset($_SESSION['msg']);
 
-// === PROSES UPDATE STATUS TRANSAKSI ===
+// Proses update status transaksi dari form admin
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'update-status' && $id) {
-    $status = $_POST['status']; // Status baru yang dipilih admin
-    $pdo->prepare("UPDATE transaksi SET status = ? WHERE id = ?")->execute([$status, $id]);
+    $status = $_POST['status'];
 
-    // Jika status diubah ke 'selesai', potong stok produk secara otomatis
-    if ($status === 'selesai') {
+    // Ambil status lama dan flag apakah stok sudah dipotong
+    $stmtOld = $pdo->prepare("SELECT status, stok_dipotong FROM transaksi WHERE id = ?");
+    $stmtOld->execute([$id]);
+    $trxOld    = $stmtOld->fetch();
+    $oldStatus = $trxOld['status'];
+    $stokSudahDipotong = (int)$trxOld['stok_dipotong'];
+
+    $pdo->beginTransaction();
+    try {
+        // Update status transaksi
+        $pdo->prepare("UPDATE transaksi SET status = ? WHERE id = ?")->execute([$status, $id]);
+
         $details = $pdo->prepare("SELECT * FROM detail_transaksi WHERE id_transaksi = ?");
         $details->execute([$id]);
-        foreach ($details->fetchAll() as $d) {
-            // Kurangi stok produk
-            $pdo->prepare("UPDATE produk SET stok = stok - ? WHERE id = ?")->execute([$d['jumlah'], $d['id_produk']]);
-            // Catat mutasi stok keluar
-            $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'keluar', ?, 'Penjualan', CURDATE())")->execute([$d['id_produk'], $d['jumlah']]);
-        }
-    }
+        $items = $details->fetchAll();
 
-    $_SESSION['msg'] = ['type' => 'success', 'text' => 'Status transaksi berhasil diupdate'];
+        // Jika admin mengubah ke SELESAI dan stok BELUM dipotong → potong stok sekarang
+        if ($status === 'selesai' && $stokSudahDipotong === 0) {
+            foreach ($items as $d) {
+                // Kurangi stok produk
+                $pdo->prepare("UPDATE produk SET stok = stok - ? WHERE id = ?")->execute([$d['jumlah'], $d['id_produk']]);
+                // Catat mutasi stok keluar
+                $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'keluar', ?, 'Penjualan selesai', CURDATE())")->execute([$d['id_produk'], $d['jumlah']]);
+            }
+            // Tandai bahwa stok sudah dipotong
+            $pdo->prepare("UPDATE transaksi SET stok_dipotong = 1 WHERE id = ?")->execute([$id]);
+        }
+
+        // Jika admin MEMBATALKAN dan stok SUDAH dipotong → kembalikan stok
+        if ($status === 'dibatalkan' && $oldStatus !== 'dibatalkan' && $stokSudahDipotong === 1) {
+            foreach ($items as $d) {
+                // Kembalikan stok produk
+                $pdo->prepare("UPDATE produk SET stok = stok + ? WHERE id = ?")->execute([$d['jumlah'], $d['id_produk']]);
+                // Catat mutasi stok masuk (pembatalan)
+                $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'masuk', ?, 'Pembatalan pesanan', CURDATE())")->execute([$d['id_produk'], $d['jumlah']]);
+            }
+            // Reset flag stok dipotong
+            $pdo->prepare("UPDATE transaksi SET stok_dipotong = 0 WHERE id = ?")->execute([$id]);
+        }
+
+        $pdo->commit();
+        $_SESSION['msg'] = ['type' => 'success', 'text' => 'Status transaksi berhasil diupdate'];
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        $_SESSION['msg'] = ['type' => 'error', 'text' => 'Gagal update status: ' . $e->getMessage()];
+    }
     header('Location: transaksi.php');
     exit;
 }
 
-// === PROSES TAMBAH TRANSAKSI BARU ===
+// Proses tambah transaksi baru dari form admin
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'tambah') {
-    // Ambil data dari form
     $nama_pemesan      = trim($_POST['nama_pemesan']);
     $telepon           = trim($_POST['telepon']);
     $alamat            = trim($_POST['alamat']);
@@ -45,17 +75,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'tambah') {
     $catatan           = trim($_POST['catatan']);
     $status            = $_POST['status'];
 
-    // Generate kode transaksi unik
+    // Buat kode transaksi unik
     $kode_transaksi = 'TRX-' . time() . rand(100,999);
 
-    // Hitung total harga dari semua item produk yang dipilih
+    // Kumpulkan produk yang dipilih dan hitung total harga
     $items       = [];
     $total_harga = 0;
     if (!empty($_POST['produk_id'])) {
         foreach ($_POST['produk_id'] as $i => $pid) {
             $jml = floatval($_POST['produk_jumlah'][$i] ?? 0);
             if ($pid && $jml > 0) {
-                // Ambil harga produk dari database
                 $stmt = $pdo->prepare("SELECT harga FROM produk WHERE id = ?");
                 $stmt->execute([$pid]);
                 $harga    = floatval($stmt->fetchColumn());
@@ -66,44 +95,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'tambah') {
         }
     }
 
-    // Minimal 1 produk harus dipilih
+    // Validasi minimal ada satu produk
     if (empty($items)) {
         $_SESSION['msg'] = ['type' => 'error', 'text' => 'Pilih minimal 1 produk.'];
         header('Location: transaksi.php?action=tambah');
         exit;
     }
 
-    // Simpan transaksi ke database menggunakan transaction (agar data konsisten)
+    // Simpan dalam satu transaction supaya data konsisten
     $pdo->beginTransaction();
     try {
-        // Insert header transaksi
-        $stmt = $pdo->prepare("INSERT INTO transaksi (kode_transaksi, nama_pemesan, telepon, alamat, metode_pengiriman, total_harga, status, catatan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$kode_transaksi, $nama_pemesan, $telepon, $alamat, $metode_pengiriman, $total_harga, $status, $catatan]);
-        $id_transaksi = $pdo->lastInsertId(); // Ambil ID transaksi yang baru dibuat
+        // stok_dipotong=1 kalau langsung selesai, 0 kalau masih pending/proses
+        $flagStok = ($status === 'selesai') ? 1 : 0;
+        $stmt = $pdo->prepare("INSERT INTO transaksi (kode_transaksi, nama_pemesan, telepon, alamat, metode_pengiriman, total_harga, status, catatan, stok_dipotong) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$kode_transaksi, $nama_pemesan, $telepon, $alamat, $metode_pengiriman, $total_harga, $status, $catatan, $flagStok]);
+        $id_transaksi = $pdo->lastInsertId();
 
         foreach ($items as $item) {
-            // Insert detail produk per item
             $pdo->prepare("INSERT INTO detail_transaksi (id_transaksi, id_produk, jumlah, harga_satuan, subtotal) VALUES (?, ?, ?, ?, ?)")->execute([$id_transaksi, $item['id_produk'], $item['jumlah'], $item['harga'], $item['subtotal']]);
 
-            // Jika langsung selesai, potong stok produk
+            // Potong stok hanya jika status langsung selesai
             if ($status === 'selesai') {
                 $pdo->prepare("UPDATE produk SET stok = stok - ? WHERE id = ?")->execute([$item['jumlah'], $item['id_produk']]);
-                $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'keluar', ?, 'Penjualan', CURDATE())")->execute([$item['id_produk'], $item['jumlah']]);
+                $pdo->prepare("INSERT INTO stok_produk (id_produk, jenis, jumlah, keterangan, tanggal) VALUES (?, 'keluar', ?, 'Penjualan langsung', CURDATE())")->execute([$item['id_produk'], $item['jumlah']]);
             }
         }
-        $pdo->commit(); // Konfirmasi semua perubahan ke database
+        $pdo->commit();
         $_SESSION['msg'] = ['type' => 'success', 'text' => 'Transaksi baru berhasil ditambahkan!'];
     } catch (Exception $e) {
-        $pdo->rollBack(); // Batalkan semua perubahan jika ada error
+        $pdo->rollBack();
         $_SESSION['msg'] = ['type' => 'error', 'text' => 'Gagal: ' . $e->getMessage()];
     }
     header('Location: transaksi.php');
     exit;
 }
 
-// === AMBIL DAFTAR TRANSAKSI (dengan filter status opsional) ===
+// Ambil daftar transaksi, bisa difilter berdasarkan status
 $filter = $_GET['status'] ?? '';
-// Query gabung tabel transaksi + users + detail item produk
 $sql = "SELECT t.*, u.nama as nama_user, (SELECT GROUP_CONCAT(CONCAT(p.nama, ' (', dt.jumlah, 'kg)') SEPARATOR ', ') FROM detail_transaksi dt JOIN produk p ON dt.id_produk = p.id WHERE dt.id_transaksi = t.id) as item_detail FROM transaksi t LEFT JOIN users u ON t.id_user = u.id";
 if ($filter) {
     $sql .= " WHERE t.status = ?";
@@ -114,20 +142,20 @@ if ($filter) {
 }
 $transaksiList = $stmt->fetchAll();
 
-// === AMBIL DETAIL TRANSAKSI (jika mode detail dipilih) ===
+// Ambil detail transaksi kalau mode detail dibuka
 $detail      = null;
 $detailItems = [];
 if ($action === 'detail' && $id) {
     $stmt = $pdo->prepare("SELECT t.*, u.nama as nama_user FROM transaksi t LEFT JOIN users u ON t.id_user = u.id WHERE t.id = ?");
     $stmt->execute([$id]);
-    $detail = $stmt->fetch(); // Data header transaksi
+    $detail = $stmt->fetch();
 
     $detailItems = $pdo->prepare("SELECT dt.*, p.nama as nama_produk FROM detail_transaksi dt JOIN produk p ON dt.id_produk = p.id WHERE dt.id_transaksi = ?");
     $detailItems->execute([$id]);
-    $detailItems = $detailItems->fetchAll(); // Daftar produk dalam transaksi ini
+    $detailItems = $detailItems->fetchAll();
 }
 
-// === LAPORAN BULANAN (jika filter bulan & tahun dipilih) ===
+// Ambil data laporan berdasarkan bulan dan tahun yang dipilih
 $bulan = $_GET['bulan'] ?? '';
 $tahun = $_GET['tahun'] ?? '';
 if ($action === 'laporan' && $bulan && $tahun) {
@@ -136,7 +164,7 @@ if ($action === 'laporan' && $bulan && $tahun) {
     $laporanData = $laporanData->fetchAll();
     $totalLaporan = $pdo->prepare("SELECT COALESCE(SUM(total_harga),0) FROM transaksi WHERE MONTH(created_at) = ? AND YEAR(created_at) = ? AND status='selesai'");
     $totalLaporan->execute([$bulan, $tahun]);
-    $totalLaporan = $totalLaporan->fetchColumn(); // Total pendapatan bulan yang dipilih
+    $totalLaporan = $totalLaporan->fetchColumn();
 }
 ?>
 <!DOCTYPE html>

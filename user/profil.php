@@ -8,12 +8,12 @@ $activePage = 'profil';
 $userData = getUserData();
 $userId = $userData['id'];
 
-// Ambil data lengkap user dari DB
+// Ambil data lengkap user dari database
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $stmt->execute([$userId]);
 $user = $stmt->fetch();
 
-// Ambil riwayat transaksi user
+// Ambil 10 riwayat transaksi terakhir milik user ini
 $stmtTx = $pdo->prepare("
     SELECT t.*, COUNT(dt.id) as jml_item
     FROM transaksi t
@@ -29,7 +29,7 @@ $transaksi = $stmtTx->fetchAll();
 $msg = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// Handle form update profil + foto
+// Proses update profil termasuk upload foto baru
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if ($_POST['action'] === 'update_profil') {
         $nama    = trim($_POST['nama'] ?? '');
@@ -37,11 +37,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $alamat  = trim($_POST['alamat'] ?? '');
         $foto    = $user['foto'] ?? '';
 
-        // Handle upload foto
+        // Upload foto kalau ada file yang dikirim
         if (!empty($_FILES['foto_profil']['name'])) {
             $uploadResult = uploadFile($_FILES['foto_profil'], 'uploads/profil');
             if ($uploadResult['success']) {
-                // Hapus foto lama jika ada
+                // Hapus foto lama kalau masih ada
                 if ($foto && file_exists($_SERVER['DOCUMENT_ROOT'] . '/upa/' . $foto)) {
                     @unlink($_SERVER['DOCUMENT_ROOT'] . '/upa/' . $foto);
                 }
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-// Foto profil URL
+// Buat URL foto profil kalau file-nya ada
 $fotoUrl = '';
 if (!empty($user['foto'])) {
     $fotoPath = $_SERVER['DOCUMENT_ROOT'] . '/upa/' . $user['foto'];
@@ -309,7 +309,7 @@ if (!empty($user['foto'])) {
                                 <div class="stat-lbl">Pesanan Selesai</div>
                             </div>
                             <div class="stat-card">
-                                <?php $pending = array_filter($transaksi, fn($t) => in_array($t['status'] ?? '', ['pending','proses'])); ?>
+                                <?php $pending = array_filter($transaksi, fn($t) => in_array($t['status'] ?? '', ['pending','diproses','dikirim'])); ?>
                                 <div class="stat-num"><?= count($pending) ?></div>
                                 <div class="stat-lbl">Sedang Diproses</div>
                             </div>
@@ -416,8 +416,8 @@ if (!empty($user['foto'])) {
                                 <div class="tx-total"><?= formatRupiah($tx['total_harga'] ?? 0) ?></div>
                                 <?php
                                 $st = $tx['status'] ?? 'pending';
-                                $stClass = match($st) { 'selesai' => 'status-selesai', 'proses' => 'status-proses', 'batal' => 'status-batal', default => 'status-pending' };
-                                $stLabel = match($st) { 'selesai' => 'Selesai', 'proses' => 'Diproses', 'batal' => 'Dibatalkan', default => 'Pending' };
+                                $stClass = match($st) { 'selesai' => 'status-selesai', 'diproses' => 'status-proses', 'dikirim' => 'status-proses', 'dibatalkan' => 'status-batal', default => 'status-pending' };
+                                $stLabel = match($st) { 'selesai' => 'Selesai', 'diproses' => 'Diproses', 'dikirim' => 'Dikirim', 'dibatalkan' => 'Dibatalkan', default => 'Pending' };
                                 ?>
                                 <span class="tx-status <?= $stClass ?>"><?= $stLabel ?></span>
                             </div>

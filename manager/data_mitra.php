@@ -4,8 +4,10 @@ require_once '../config/auth.php';
 requireManager();
 
 /** @var PDO $pdo */
+// Data mitra dari DB — duplikat sudah dibersihkan otomatis oleh halaman admin
 $mitra = $pdo->query("SELECT * FROM mitra ORDER BY status DESC, nama_kelompok ASC")->fetchAll();
-$totalAktif = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='aktif'")->fetchColumn();
+$totalAktif    = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='aktif'")->fetchColumn();
+$totalNonaktif = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='nonaktif'")->fetchColumn();
 
 $user = getUserData();
 $page = 'mitra';
@@ -46,6 +48,15 @@ $page = 'mitra';
                             <span class="stat-label">Mitra Aktif</span>
                         </div>
                     </div>
+                    <?php if ($totalNonaktif > 0): ?>
+                    <div class="stat-card" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border:1px solid #fecaca;">
+                        <div class="stat-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-num" style="color:#dc2626;"><?= $totalNonaktif ?></span>
+                            <span class="stat-label">Mitra Nonaktif</span>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="content-card">

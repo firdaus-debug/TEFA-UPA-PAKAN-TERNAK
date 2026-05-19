@@ -14,6 +14,13 @@ $produksi = $pdo->query("
 $totalProduksi = $pdo->query("SELECT COALESCE(SUM(jumlah_produksi),0) FROM produksi")->fetchColumn();
 $produksiBulanIni = $pdo->query("SELECT COALESCE(SUM(jumlah_produksi),0) FROM produksi WHERE DATE_FORMAT(tanggal_produksi,'%Y-%m') = '".date('Y-m')."'")->fetchColumn();
 
+// Buat mapping id bahan ke nama bahan untuk decode JSON bahan_digunakan
+$bahanRaw = $pdo->query("SELECT id, nama_bahan, satuan FROM stok_bahan ORDER BY nama_bahan")->fetchAll();
+$bahanMap = [];
+foreach ($bahanRaw as $b) {
+    $bahanMap[$b['id']] = $b['nama_bahan'] . ' (' . $b['satuan'] . ')';
+}
+
 $user = getUserData();
 $page = 'produksi';
 ?>
@@ -86,7 +93,21 @@ $page = 'produksi';
                                     <td><?= date('d/m/Y', strtotime($p['tanggal_produksi'])) ?></td>
                                     <td><strong><?= htmlspecialchars($p['nama_produk'] ?? '-') ?></strong></td>
                                     <td><?= number_format($p['jumlah_produksi'], 0) ?> kg</td>
-                                    <td><?= htmlspecialchars($p['bahan_digunakan'] ?? '-') ?></td>
+                                    <td>
+                                        <?php
+                                        $b_list = json_decode($p['bahan_digunakan'], true) ?: [];
+                                        if (empty($b_list)) {
+                                            echo '<span style="color:#8fa1a9;font-size:0.85rem">Tidak ada</span>';
+                                        } else {
+                                            echo '<ul style="margin:0;padding-left:16px;font-size:0.83rem;color:#475569;line-height:1.6">';
+                                            foreach ($b_list as $b) {
+                                                $nama_b = $bahanMap[$b['id']] ?? 'Bahan #' . $b['id'];
+                                                echo '<li>' . htmlspecialchars($nama_b) . ': <strong>' . $b['jumlah'] . '</strong></li>';
+                                            }
+                                            echo '</ul>';
+                                        }
+                                        ?>
+                                    </td>
                                     <td><?= htmlspecialchars($p['catatan'] ?? '-') ?></td>
                                 </tr>
                                 <?php endforeach; ?>

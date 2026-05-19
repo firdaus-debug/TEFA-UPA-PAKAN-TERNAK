@@ -13,11 +13,11 @@ unset($_SESSION['msg']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama_kelompok = trim($_POST['nama_kelompok']);
-    $jenis_ternak = trim($_POST['jenis_ternak']);
-    $kontak = trim($_POST['kontak']);
-    $lokasi = trim($_POST['lokasi']);
-    $keterangan = trim($_POST['keterangan']);
-    $status = $_POST['status'];
+    $jenis_ternak  = trim($_POST['jenis_ternak']);
+    $kontak        = trim($_POST['kontak']);
+    $lokasi        = trim($_POST['lokasi']);
+    $keterangan    = trim($_POST['keterangan']);
+    $status        = $_POST['status'];
 
     if ($action === 'tambah') {
         $stmt = $pdo->prepare("INSERT INTO mitra (nama_kelompok, jenis_ternak, kontak, lokasi, keterangan, status) VALUES (?,?,?,?,?,?)");
@@ -28,6 +28,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$nama_kelompok, $jenis_ternak, $kontak, $lokasi, $keterangan, $status, $id]);
         $_SESSION['msg'] = ['type' => 'success', 'text' => 'Mitra berhasil diupdate'];
     }
+    header('Location: mitra.php');
+    exit;
+}
+
+// Toggle status aktif/nonaktif langsung dari tabel (one-click)
+if ($action === 'toggle-status' && $id) {
+    $current = $pdo->prepare("SELECT status FROM mitra WHERE id = ?");
+    $current->execute([$id]);
+    $currentStatus = $current->fetchColumn();
+    $newStatus = ($currentStatus === 'aktif') ? 'nonaktif' : 'aktif';
+    $pdo->prepare("UPDATE mitra SET status = ? WHERE id = ?")->execute([$newStatus, $id]);
+    $_SESSION['msg'] = ['type' => 'success', 'text' => 'Status mitra berhasil diubah menjadi ' . ucfirst($newStatus)];
     header('Location: mitra.php');
     exit;
 }
@@ -46,7 +58,19 @@ if ($action === 'edit' && $id) {
     $editData = $stmt->fetch();
 }
 
-$list = $pdo->query("SELECT * FROM mitra ORDER BY created_at DESC")->fetchAll();
+// Bersihkan duplikat dari database secara otomatis — simpan hanya record dengan id terkecil per grup unik
+$pdo->exec("
+    DELETE m1 FROM mitra m1
+    INNER JOIN mitra m2
+    WHERE m1.nama_kelompok = m2.nama_kelompok
+      AND m1.jenis_ternak  = m2.jenis_ternak
+      AND m1.kontak        = m2.kontak
+      AND m1.id > m2.id
+");
+
+// Setelah cleanup, query biasa sudah tidak ada duplikat
+$list = $pdo->query("SELECT * FROM mitra ORDER BY status DESC, nama_kelompok ASC")->fetchAll();
+
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -88,8 +112,24 @@ $list = $pdo->query("SELECT * FROM mitra ORDER BY created_at DESC")->fetchAll();
                                 <td><span class="badge badge-<?= $item['status'] ?>"><?= ucfirst($item['status']) ?></span></td>
                                 <td>
                                     <div class="action-btns">
+                                        <!-- Toggle status langsung tanpa buka form edit -->
+                                        <?php if ($item['status'] === 'aktif'): ?>
+                                        <a href="mitra.php?action=toggle-status&id=<?= $item['id'] ?>"
+                                           class="btn-icon"
+                                           style="background:#fee2e2;color:#dc2626;"
+                                           title="Klik untuk Nonaktifkan"
+                                           onclick="return confirm('Nonaktifkan mitra ini? Kerja sama akan dianggap tidak berlaku.')"
+                                        ><i class="fas fa-toggle-on"></i></a>
+                                        <?php else: ?>
+                                        <a href="mitra.php?action=toggle-status&id=<?= $item['id'] ?>"
+                                           class="btn-icon"
+                                           style="background:#d1fae5;color:#059669;"
+                                           title="Klik untuk Aktifkan"
+                                           onclick="return confirm('Aktifkan kembali mitra ini?')"
+                                        ><i class="fas fa-toggle-off"></i></a>
+                                        <?php endif; ?>
                                         <a href="mitra.php?action=edit&id=<?= $item['id'] ?>" class="btn-icon btn-edit"><i class="fas fa-edit"></i></a>
-                                        <a href="mitra.php?action=hapus&id=<?= $item['id'] ?>" class="btn-icon btn-delete" onclick="return confirm('Yakin?')"><i class="fas fa-trash"></i></a>
+                                        <a href="mitra.php?action=hapus&id=<?= $item['id'] ?>" class="btn-icon btn-delete" onclick="return confirm('Yakin hapus mitra ini?')"><i class="fas fa-trash"></i></a>
                                     </div>
                                 </td>
                             </tr>

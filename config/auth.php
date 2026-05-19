@@ -1,34 +1,34 @@
 <?php
-// Mulai sesi jika belum aktif (sesi digunakan untuk menyimpan data login user)
+// Mulai sesi kalau belum aktif
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Cek apakah user sudah login (ada session user_id)
+// Cek apakah user sudah login berdasarkan session
 function isLoggedIn()
 {
     return isset($_SESSION['user_id']);
 }
 
-// Cek apakah role user adalah 'admin'
+// Cek apakah user punya role admin
 function isAdmin()
 {
     return isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
 }
 
-// Cek apakah role user adalah 'manager'
+// Cek apakah user punya role manager
 function isManager()
 {
     return isset($_SESSION['role']) && $_SESSION['role'] === 'manager';
 }
 
-// Cek apakah role user adalah 'user' (pelanggan)
+// Cek apakah user punya role user biasa
 function isUser()
 {
     return isset($_SESSION['role']) && $_SESSION['role'] === 'user';
 }
 
-// Wajibkan login — redirect ke halaman login jika belum login
+// Paksa user untuk login dulu sebelum bisa akses halaman
 function requireLogin()
 {
     if (!isLoggedIn()) {
@@ -37,7 +37,7 @@ function requireLogin()
     }
 }
 
-// Wajibkan login sebagai admin — redirect jika bukan admin
+// Paksa akses khusus admin, selain itu langsung redirect ke login
 function requireAdmin()
 {
     if (!isLoggedIn() || !isAdmin()) {
@@ -46,7 +46,7 @@ function requireAdmin()
     }
 }
 
-// Wajibkan login sebagai manager — redirect jika bukan manager
+// Paksa akses khusus manager, selain itu redirect ke login
 function requireManager()
 {
     if (!isLoggedIn() || !isManager()) {
@@ -55,7 +55,7 @@ function requireManager()
     }
 }
 
-// Wajibkan login sebagai user biasa — redirect jika belum login
+// Paksa user untuk login dulu, dipakai di halaman-halaman user
 function requireUser()
 {
     if (!isLoggedIn()) {
@@ -64,7 +64,7 @@ function requireUser()
     }
 }
 
-// Ambil data user yang sedang login dari session
+// Ambil data user yang lagi login dari session
 function getUserData()
 {
     if (isLoggedIn()) {
@@ -78,48 +78,45 @@ function getUserData()
     return null;
 }
 
-// Format angka menjadi format rupiah (contoh: 50000 → Rp 50.000)
+// Format angka ke rupiah, contoh: 50000 jadi Rp 50.000
 function formatRupiah($angka)
 {
     return 'Rp ' . number_format($angka, 0, ',', '.');
 }
 
-// Generate kode transaksi unik (contoh: TRX-20260101-AB12C)
+// Buat kode transaksi unik berdasarkan tanggal sekarang
 function generateKodeTransaksi()
 {
     return 'TRX-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
 }
 
-// Upload file gambar ke folder tertentu
+// Upload foto ke folder tertentu, kembalikan path file atau pesan error
 function uploadFile($file, $folder = 'uploads')
 {
-    // Tentukan path folder tujuan upload
     $targetDir = __DIR__ . '/../' . $folder . '/';
 
-    // Buat folder jika belum ada
+    // Buat folder tujuan kalau belum ada
     if (!is_dir($targetDir)) {
         mkdir($targetDir, 0777, true);
     }
 
-    // Ambil ekstensi file
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
 
-    // Hanya izinkan format gambar tertentu
+    // Cek apakah format file diizinkan
     $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
     if (!in_array($ext, $allowed)) {
         return ['success' => false, 'message' => 'Format file tidak didukung'];
     }
 
-    // Batasi ukuran file maksimal 5MB
+    // Tolak file yang ukurannya lebih dari 5MB
     if ($file['size'] > 5 * 1024 * 1024) {
         return ['success' => false, 'message' => 'Ukuran file maksimal 5MB'];
     }
 
-    // Buat nama file baru yang unik agar tidak bentrok
+    // Pakai nama file acak supaya tidak bentrok dengan file lain
     $newName    = uniqid() . '_' . time() . '.' . $ext;
     $targetPath = $targetDir . $newName;
 
-    // Pindahkan file dari temporary upload ke folder tujuan
     if (move_uploaded_file($file['tmp_name'], $targetPath)) {
         return ['success' => true, 'filename' => $folder . '/' . $newName];
     }

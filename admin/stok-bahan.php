@@ -1,20 +1,18 @@
 <?php
-// Load koneksi database dan paksa akses hanya untuk admin
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireAdmin();
 
-/** @var PDO $pdo */ // $pdo di-set oleh config/database.php
-$user   = getUserData(); // Data admin yang login
-$page   = 'stok-bahan'; // Penanda menu aktif di sidebar
-$action = $_GET['action'] ?? 'list'; // Aksi: list / tambah / edit / hapus
-$id     = $_GET['id'] ?? null;       // ID bahan yang dipilih
-$msg    = $_SESSION['msg'] ?? null;  // Notifikasi dari aksi sebelumnya
+/** @var PDO $pdo */
+$user   = getUserData();
+$page   = 'stok-bahan';
+$action = $_GET['action'] ?? 'list';
+$id     = $_GET['id'] ?? null;
+$msg    = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// Proses form tambah / edit bahan baku
+// Proses form tambah atau edit bahan baku
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Ambil data dari form
     $nama_bahan      = trim($_POST['nama_bahan']);
     $jumlah          = floatval($_POST['jumlah']);
     $satuan          = trim($_POST['satuan']);
@@ -24,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $keterangan      = trim($_POST['keterangan']);
 
     if ($action === 'tambah') {
-        // Insert bahan baku baru ke database
+        // Simpan bahan baku baru ke database
         $stmt = $pdo->prepare("INSERT INTO stok_bahan (nama_bahan, jumlah, satuan, harga_per_satuan, supplier, tanggal_masuk, keterangan) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$nama_bahan, $jumlah, $satuan, $harga_per_satuan, $supplier, $tanggal_masuk, $keterangan]);
         $_SESSION['msg'] = ['type' => 'success', 'text' => 'Bahan baku berhasil ditambahkan'];
@@ -46,7 +44,7 @@ if ($action === 'hapus' && $id) {
     exit;
 }
 
-// Ambil data bahan baku yang akan diedit
+// Ambil data bahan yang akan diedit
 $editData = null;
 if ($action === 'edit' && $id) {
     $stmt = $pdo->prepare("SELECT * FROM stok_bahan WHERE id = ?");
@@ -54,9 +52,9 @@ if ($action === 'edit' && $id) {
     $editData = $stmt->fetch();
 }
 
-// Ambil semua bahan baku untuk tabel, serta hitung total nilai stok
+// Ambil semua bahan baku beserta total nilai stoknya
 $list       = $pdo->query("SELECT * FROM stok_bahan ORDER BY tanggal_masuk DESC")->fetchAll();
-$totalNilai = $pdo->query("SELECT COALESCE(SUM(jumlah * harga_per_satuan), 0) FROM stok_bahan")->fetchColumn(); // Total nilai = jumlah x harga
+$totalNilai = $pdo->query("SELECT COALESCE(SUM(jumlah * harga_per_satuan), 0) FROM stok_bahan")->fetchColumn();
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -130,7 +128,16 @@ $totalNilai = $pdo->query("SELECT COALESCE(SUM(jumlah * harga_per_satuan), 0) FR
                             </div>
                             <div class="form-group">
                                 <label>Satuan</label>
-                                <input type="text" name="satuan" class="form-control" value="<?= htmlspecialchars($editData['satuan'] ?? 'kg') ?>">
+                                <select name="satuan" class="form-control" required>
+                                    <?php
+                                    $satuanList = ['kg', 'gram', 'ton', 'liter', 'ml', 'sak', 'karung', 'pcs', 'unit'];
+                                    $selectedSatuan = htmlspecialchars($editData['satuan'] ?? 'kg');
+                                    // Jika satuan lama bukan dari list (misal angka), default ke kg
+                                    if (!in_array($selectedSatuan, $satuanList)) $selectedSatuan = 'kg';
+                                    foreach ($satuanList as $s): ?>
+                                    <option value="<?= $s ?>" <?= $selectedSatuan === $s ? 'selected' : '' ?>><?= $s ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                         </div>
                         <div class="form-row">

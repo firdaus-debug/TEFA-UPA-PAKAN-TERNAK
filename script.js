@@ -1,15 +1,10 @@
-/* ============================================== */
-/* JavaScript - TEFA Pakan Ternak Website          */
-/* WhatsApp: 085274715625                          */
-/* ============================================== */
+// Script utama website TEFA Pakan Ternak
 
 var WA_NUMBER = '6285274715625';
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // ========================================
-    // Check Auth Status (AJAX) for HTML files
-    // ========================================
+    // Cek status login via AJAX untuk file HTML yang tidak punya PHP
     fetch('/upa/check_auth.php')
         .then(res => res.json())
         .then(data => {
@@ -36,9 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(e => console.error("Auth check failed:", e));
 
-    // ========================================
-    // AOS (Animate On Scroll)
-    // ========================================
+    // Inisialisasi animasi scroll kalau library AOS tersedia
     if (typeof AOS !== 'undefined') {
         AOS.init({
             duration: 750,
@@ -48,9 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // Navbar Scroll Effect
-    // ========================================
+    // Efek navbar berubah warna saat di-scroll dan tombol back to top
     var navbar = document.getElementById('navbar');
     var backToTop = document.getElementById('backToTop');
 
@@ -78,18 +69,14 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', handleScroll);
     handleScroll();
 
-    // ========================================
-    // Back to Top
-    // ========================================
+    // Tombol back to top scroll ke atas dengan smooth
     if (backToTop) {
         backToTop.addEventListener('click', function () {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
-    // ========================================
-    // Mobile Navigation
-    // ========================================
+    // Toggle menu navigasi di mobile
     var navToggle = document.getElementById('navToggle');
     var navMenu = document.getElementById('navMenu');
 
@@ -117,9 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // Smooth Scroll for Anchor Links
-    // ========================================
+    // Smooth scroll ke elemen target waktu link anchor diklik
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (e) {
             var href = this.getAttribute('href');
@@ -133,9 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ========================================
-    // Animated Counters
-    // ========================================
+    // Animasi angka counter yang muncul pelan waktu di-scroll
     function animateCounters() {
         document.querySelectorAll('.stat-number[data-count]').forEach(function (counter) {
             if (counter.dataset.animated) return;
@@ -171,9 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.observe(statsSection);
     }
 
-    // ========================================
-    // Hero Particles
-    // ========================================
+    // Buat partikel animasi di bagian hero banner
     var particlesContainer = document.getElementById('particles');
     if (particlesContainer) {
         for (var i = 0; i < 18; i++) {
@@ -193,9 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // ========================================
-    // Hero Parallax
-    // ========================================
+    // Efek parallax background hero saat halaman di-scroll
     var hero = document.querySelector('.hero');
     if (hero) {
         window.addEventListener('scroll', function () {
@@ -205,9 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // Filter Tabs (Products & Livestock)
-    // ========================================
+    // Filter produk berdasarkan kategori yang dipilih
     var filterBtns = document.querySelectorAll('.filter-btn');
     if (filterBtns.length > 0) {
         filterBtns.forEach(function (btn) {
@@ -241,9 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // Auto-fill Product Name on pesan.html
-    // ========================================
+    // Isi otomatis nama produk di form order dari URL parameter
     var orderProdukInput = document.getElementById('order-produk');
     if (orderProdukInput) {
         var params = new URLSearchParams(window.location.search);
@@ -253,9 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // ========================================
-    // Order Form Submit → WhatsApp
-    // ========================================
+    // Submit form pemesanan lalu buka WhatsApp dengan pesan otomatis
     var orderForm = document.getElementById('orderForm');
     if (orderForm) {
         orderForm.addEventListener('submit', function (e) {
@@ -291,9 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // Set min date for all date inputs
-    // ========================================
+    // Set tanggal minimal di semua input date jadi besok
     document.querySelectorAll('input[type="date"]').forEach(function (dateInput) {
         var today = new Date();
         var tomorrow = new Date(today);
@@ -302,9 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
         dateInput.setAttribute('min', minDate);
     });
 
-    // ========================================
-    // Custom Feed Form - Objective Info Toggle
-    // ========================================
+    // Toggle info card sesuai tujuan yang dipilih di form pakan kustom
     var cfObjectiveGroup = document.getElementById('cfObjectiveGroup');
     if (cfObjectiveGroup) {
         var objectiveRadios = cfObjectiveGroup.querySelectorAll('input[name="cf_tujuan"]');
@@ -324,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Listen to all custom form changes for live summary
+    // Update ringkasan form pakan kustom setiap ada perubahan input
     var customForm = document.getElementById('customFeedForm');
     if (customForm) {
         customForm.addEventListener('change', updateCustomSummary);
@@ -418,11 +387,9 @@ document.addEventListener('DOMContentLoaded', function () {
     console.log('🌿 TEFA Pakan Ternak website loaded!');
 });
 
-// ========================================
-// GLOBAL FUNCTIONS
-// ========================================
+// Fungsi-fungsi global yang bisa dipanggil dari luar DOMContentLoaded
 
-// Nutrition Table Toggle (Products page)
+// Buka/tutup tabel nutrisi di halaman produk
 function toggleNutrition(el) {
     var wrap = el.nextElementSibling;
     var isOpen = wrap.classList.contains('open');
@@ -438,7 +405,7 @@ function toggleNutrition(el) {
     }
 }
 
-// Eduwisata Form Submit → WhatsApp
+// Submit form eduwisata dan buka WhatsApp dengan pesan yang sudah diformat
 function handleEduwisataSubmit(event, paketName) {
     event.preventDefault();
     var form = event.target;
@@ -449,13 +416,13 @@ function handleEduwisataSubmit(event, paketName) {
     message += '👤 Penanggung Jawab: ' + (formData.get('nama') || '-') + '\n';
     message += '📱 No. WhatsApp: ' + (formData.get('telepon') || '-') + '\n';
 
-    // Pelajar specific
+    // Data khusus untuk pelajar
     if (formData.get('sekolah')) {
         message += '🏫 Asal Sekolah: ' + formData.get('sekolah') + '\n';
         message += '📚 Jenjang: ' + (formData.get('jenjang') || '-') + '\n';
     }
 
-    // Mahasiswa specific
+    // Data khusus untuk mahasiswa
     if (formData.get('universitas')) {
         message += '🎓 Universitas: ' + formData.get('universitas') + '\n';
         message += '📖 Prodi/Fakultas: ' + (formData.get('prodi') || '-') + '\n';
@@ -465,12 +432,12 @@ function handleEduwisataSubmit(event, paketName) {
     message += '📅 Tanggal: ' + (formData.get('tanggal') || '-') + '\n';
     message += '⏰ Waktu: ' + (formData.get('waktu') || '-') + '\n';
 
-    // Tujuan (mahasiswa)
+    // Tambahkan tujuan kalau ada isinya
     if (formData.get('tujuan')) {
         message += '🎯 Tujuan: ' + formData.get('tujuan') + '\n';
     }
 
-    // Pesan tambahan
+    // Tambahkan catatan tambahan kalau ada
     var pesan = formData.get('pesan');
     if (pesan) {
         message += '━━━━━━━━━━━━━━━━━━━━━\n';
@@ -484,7 +451,7 @@ function handleEduwisataSubmit(event, paketName) {
     window.open(waUrl, '_blank');
 }
 
-// Layanan Form Submit → WhatsApp (generic for all service pages)
+// Submit form layanan lainnya dan buka WhatsApp
 function handleLayananSubmit(event, layananName) {
     event.preventDefault();
     var form = event.target;
@@ -493,7 +460,7 @@ function handleLayananSubmit(event, layananName) {
     var message = '📋 *PENDAFTARAN ' + layananName.toUpperCase() + '*\n';
     message += '━━━━━━━━━━━━━━━━━━━━━\n';
 
-    // Iterate all form fields
+    // Looping semua field form untuk dimasukkan ke pesan
     var entries = formData.entries();
     var entry = entries.next();
     while (!entry.done) {
@@ -513,7 +480,7 @@ function handleLayananSubmit(event, layananName) {
     window.open(waUrl, '_blank');
 }
 
-// Mitra Form - Auto select from URL param
+// Auto-select jenis mitra di form berdasarkan URL parameter
 (function () {
     var mitraSelect = document.getElementById('mitra-jenis');
     if (mitraSelect) {

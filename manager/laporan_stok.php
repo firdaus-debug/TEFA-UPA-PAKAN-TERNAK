@@ -4,16 +4,46 @@ require_once '../config/auth.php';
 requireManager();
 
 /** @var PDO $pdo */
-// Stok bahan baku
-$stokBahan = $pdo->query("SELECT * FROM stok_bahan ORDER BY nama_bahan ASC")->fetchAll();
-$totalBahan = $pdo->query("SELECT COALESCE(SUM(jumlah),0) FROM stok_bahan")->fetchColumn();
 
-// Stok produk pakan
-$stokProduk = $pdo->query("SELECT * FROM produk WHERE status='aktif' ORDER BY nama ASC")->fetchAll();
+// Stok bahan baku — ambil semua, GROUP BY nama+supplier agar tidak duplikat
+$stokBahan = $pdo->query("
+    SELECT nama_bahan, satuan, supplier,
+           SUM(jumlah) as jumlah
+    FROM stok_bahan
+    GROUP BY nama_bahan, satuan, supplier
+    ORDER BY nama_bahan ASC
+")->fetchAll();
+$totalBahan = $pdo->query("SELECT COALESCE(SUM(jumlah),0) FROM stok_bahan")->fetchColumn();
+$jenisBahan = $pdo->query("SELECT COUNT(DISTINCT nama_bahan) FROM stok_bahan")->fetchColumn();
+
+// Stok produk pakan — GROUP BY nama agar tidak duplikat, ambil total stok per produk unik
+$stokProduk = $pdo->query("
+    SELECT nama, kategori, satuan,
+           SUM(stok) as stok,
+           MIN(harga) as harga
+    FROM produk
+    WHERE status = 'aktif'
+    GROUP BY nama, kategori, satuan
+    ORDER BY nama ASC
+")->fetchAll();
 $totalProduk = $pdo->query("SELECT COALESCE(SUM(stok),0) FROM produk WHERE status='aktif'")->fetchColumn();
+$jenisProduk = $pdo->query("SELECT COUNT(DISTINCT nama) FROM produk WHERE status='aktif'")->fetchColumn();
+
+// Transaksi pending yang belum diproses (info untuk manager)
+$totalPending = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status='pending'")->fetchColumn();
 
 $user = getUserData();
 $page = 'stok';
+
+// Label kategori produk
+$kategoriLabel = [
+    'sapi_perah'    => 'Sapi Perah',
+    'sapi_potong'   => 'Sapi Potong',
+    'ayam_layer'    => 'Ayam Layer',
+    'ayam_broiler'  => 'Ayam Broiler',
+    'domba_kambing' => 'Domba/Kambing',
+    'unggas_hobi'   => 'Unggas Hobi',
+];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -40,7 +70,7 @@ $page = 'stok';
                     <div class="stat-card stat-card-primary">
                         <div class="stat-icon"><i class="fas fa-cubes"></i></div>
                         <div class="stat-info">
-                            <span class="stat-num"><?= count($stokBahan) ?></span>
+                            <span class="stat-num"><?= $jenisBahan ?></span>
                             <span class="stat-label">Jenis Bahan Baku</span>
                         </div>
                     </div>
@@ -59,6 +89,15 @@ $page = 'stok';
                         </div>
                     </div>
                 </div>
+
+                <?php if ($totalPending > 0): ?>
+                <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fbbf24;border-radius:12px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+                    <i class="fas fa-bell" style="color:#d97706;font-size:1.2rem;"></i>
+                    <span style="color:#92400e;font-weight:600;font-size:0.9rem;">
+                        Ada <strong><?= $totalPending ?> pesanan baru</strong> (status <em>Pending</em>) yang menunggu konfirmasi admin. Stok akan berkurang otomatis setelah admin memproses pesanan.
+                    </span>
+                </div>
+                <?php endif; ?>
 
                 <div class="dashboard-grid">
                     <!-- Stok Bahan Baku -->
@@ -102,19 +141,36 @@ $page = 'stok';
                             <?php if (empty($stokProduk)): ?>
                             <div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada data</p></div>
                             <?php else: ?>
-                            <?php foreach ($stokProduk as $p): ?>
-                            <div class="stock-alert-item">
-                                <div class="stock-info">
-                                    <strong><?= htmlspecialchars($p['nama']) ?></strong>
-                                    <span style="color: <?= $p['stok'] < 100 ? '#ef4444' : '#059669' ?>">
-                                        <?= number_format($p['stok'], 0) ?> <?= $p['satuan'] ?>
-                                    </span>
-                                </div>
-                                <div class="stock-bar <?= $p['stok'] >= 300 ? 'stock-bar-safe' : ($p['stok'] >= 100 ? 'stock-bar-warning' : '') ?>">
-                                    <div class="stock-bar-fill" style="width: <?= min(($p['stok']/800)*100, 100) ?>%"></div>
-                                </div>
-                            </div>
-                            <?php endforeach; ?>
+                            <table class="data-table">
+                                <thead><tr><th>Produk</th><th>Kategori</th><th>Stok</th><th>Status</th></tr></thead>
+                                <tbody>
+                                <?php foreach ($stokProduk as $p):
+                                    $maxStok = 1000;
+                                    $pct = min(($p['stok'] / $maxStok) * 100, 100);
+                                    $barColor = $p['stok'] >= 300 ? '#059669' : ($p['stok'] >= 100 ? '#d97706' : '#ef4444');
+                                ?>
+                                <tr>
+                                    <td>
+                                        <strong><?= htmlspecialchars($p['nama']) ?></strong>
+                                        <div style="margin-top:4px;height:4px;background:#f0f2f5;border-radius:4px;overflow:hidden;width:120px;">
+                                            <div style="height:100%;width:<?= $pct ?>%;background:<?= $barColor ?>;border-radius:4px;transition:width 0.6s;"></div>
+                                        </div>
+                                    </td>
+                                    <td style="font-size:0.8rem;color:#657d86;"><?= $kategoriLabel[$p['kategori']] ?? ucfirst($p['kategori']) ?></td>
+                                    <td><strong style="color:<?= $barColor ?>"><?= number_format($p['stok'], 0) ?> <?= $p['satuan'] ?></strong></td>
+                                    <td>
+                                        <?php if ($p['stok'] < 100): ?>
+                                        <span class="badge badge-pending">⚠ Kritis</span>
+                                        <?php elseif ($p['stok'] < 300): ?>
+                                        <span class="badge" style="background:#fef3c7;color:#92400e;">⚡ Menipis</span>
+                                        <?php else: ?>
+                                        <span class="badge badge-aktif">✓ Aman</span>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -131,3 +187,4 @@ $page = 'stok';
     </script>
 </body>
 </html>
+

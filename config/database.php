@@ -1,47 +1,32 @@
 <?php
-/**
- * Konfigurasi koneksi database menggunakan PDO (Singleton Pattern)
- * Singleton = hanya satu instance koneksi yang dibuat selama aplikasi berjalan
- *
- * ⚙️  CARA GANTI PORT:
- *      Ubah nilai $port di bawah sesuai port MySQL yang dipakai:
- *      - XAMPP default  : 3306
- *      - XAMPP custom   : 3309 (atau sesuai xampp/mysql/bin/my.ini)
- *      - Laragon        : 3306
- */
 
 class Database
 {
-    // Menyimpan satu-satunya instance class ini
+    // Simpan satu instance class ini supaya tidak bikin koneksi berulang
     private static ?Database $instance = null;
 
-    // Objek koneksi PDO
+    // Objek PDO yang dipakai untuk semua query
     private PDO $connection;
 
-    // ================================================================
-    // === KONFIGURASI — SESUAIKAN DENGAN KOMPUTER MASING-MASING ===
-    // ================================================================
-    private string $host     = '127.0.0.1'; // Alamat server MySQL (jangan diubah)
-    private string $port     = '3306';       // ← GANTI INI sesuai port MySQL kamu
-                                              //   Cek di XAMPP Control Panel > MySQL > Config
-    private string $dbname   = 'tefa_upa';   // Nama database (jangan diubah)
-    private string $username = 'root';        // Username MySQL default XAMPP
-    private string $password = '';            // Password MySQL (kosong = default XAMPP/Laragon)
-    // ================================================================
+    // Konfigurasi koneksi — sesuaikan dengan pengaturan XAMPP kamu
+    private string $host     = '127.0.0.1';
+    private string $port     = '3306';
+    private string $dbname   = 'tefa_upa';
+    private string $username = 'root';
+    private string $password = '';
 
-    // Constructor private agar class tidak bisa di-new dari luar
+    // Constructor private supaya class ini tidak bisa di-new dari luar
     private function __construct()
     {
-        // DSN = Data Source Name, string info koneksi ke MySQL
         $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->dbname};charset=utf8mb4;connect_timeout=5";
         try {
-            // Buat koneksi PDO dengan error mode exception
+            // Buat koneksi PDO dengan mode error exception supaya mudah di-debug
             $this->connection = new PDO($dsn, $this->username, $this->password, [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // Lempar exception jika ada error SQL
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // Hasil query dalam bentuk array asosiatif
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
         } catch (PDOException $e) {
-            // Tampilkan pesan error yang ramah jika koneksi gagal
+            // Tampilkan pesan error yang mudah dipahami kalau koneksi gagal
             die("
             <div style='font-family:Arial,sans-serif;background:#fee2e2;color:#991b1b;
                         padding:24px;margin:30px auto;max-width:600px;
@@ -59,7 +44,7 @@ class Database
                     <li>Pastikan database <b>{$this->dbname}</b> sudah di-import di phpMyAdmin</li>
                 </ol>
                 <details style='font-size:12px;color:#7f1d1d;'>
-                    <summary style='cursor:pointer;font-weight:600'>🔍 Detail error teknis (klik untuk lihat)</summary>
+                    <summary style='cursor:pointer;font-weight:600'>🔍 Detail error teknis</summary>
                     <code style='display:block;margin-top:8px;padding:8px;background:#fef2f2;
                                  border-radius:6px;word-break:break-all;'>
                         " . htmlspecialchars($e->getMessage()) . "
@@ -70,7 +55,7 @@ class Database
         }
     }
 
-    // Ambil instance (jika belum ada, buat dulu — Singleton Pattern)
+    // Kembalikan instance yang sudah ada, kalau belum ada buat dulu
     public static function getInstance(): Database
     {
         if (self::$instance === null) {
@@ -79,16 +64,16 @@ class Database
         return self::$instance;
     }
 
-    // Kembalikan objek koneksi PDO yang aktif
+    // Kembalikan objek koneksi PDO untuk dipakai di file lain
     public function getConnection(): PDO
     {
         return $this->connection;
     }
 
-    // Cegah clone & unserialize agar tetap Singleton
+    // Blokir clone dan unserialize supaya tetap Singleton
     private function __clone() {}
     public function __wakeup(): void {}
 }
 
-// Buat variabel $pdo global — bisa langsung dipakai di semua file yang include database.php
+// Buat variabel $pdo global yang langsung bisa dipakai di semua halaman
 $pdo = Database::getInstance()->getConnection();

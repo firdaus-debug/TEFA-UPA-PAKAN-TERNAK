@@ -1,20 +1,18 @@
 <?php
-// Load koneksi database dan paksa akses hanya untuk admin
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireAdmin();
 
-/** @var PDO $pdo */ // $pdo di-set oleh config/database.php
-$user   = getUserData(); // Data admin yang login
-$page   = 'produk';      // Penanda menu aktif di sidebar
-$action = $_GET['action'] ?? 'list'; // Aksi: list / tambah / edit / hapus
-$id     = $_GET['id'] ?? null;       // ID produk yang dipilih
-$msg    = $_SESSION['msg'] ?? null;  // Notifikasi dari aksi sebelumnya
+/** @var PDO $pdo */
+$user   = getUserData();
+$page   = 'produk';
+$action = $_GET['action'] ?? 'list';
+$id     = $_GET['id'] ?? null;
+$msg    = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// Proses form tambah / edit produk
+// Proses form tambah atau edit produk
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Ambil semua data dari form
     $nama              = trim($_POST['nama']);
     $kategori          = $_POST['kategori'];
     $harga             = floatval($_POST['harga']);
@@ -26,17 +24,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $satuan            = trim($_POST['satuan']);
     $status            = $_POST['status'];
 
-    // Upload foto produk jika ada
+    // Upload foto produk kalau ada
     $foto = null;
     if (!empty($_FILES['foto']['name'])) {
         $upload = uploadFile($_FILES['foto'], 'uploads/produk');
         if ($upload['success']) {
-            $foto = $upload['filename']; // Simpan path file foto
+            $foto = $upload['filename'];
         }
     }
 
     if ($action === 'tambah') {
-        // Insert produk baru ke database
+        // Simpan produk baru ke database
         $sql  = "INSERT INTO produk (nama, kategori, harga, kandungan_nutrisi, bentuk_pakan, deskripsi, peruntukan, foto, stok, satuan, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$nama, $kategori, $harga, $kandungan_nutrisi, $bentuk_pakan, $deskripsi, $peruntukan, $foto, $stok, $satuan, $status]);
