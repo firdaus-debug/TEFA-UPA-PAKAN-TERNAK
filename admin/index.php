@@ -664,11 +664,11 @@ $kategoriLabel = [
         .kpi-card:nth-child(3) { animation-delay: 0.15s; }
         .kpi-card:nth-child(4) { animation-delay: 0.20s; }
 
-        /* ══════════════════════════════════════════
+        /*
            RESPONSIVE — Full Mobile-First Overhaul
-        ══════════════════════════════════════════ */
+         */
 
-        /* ── Tablet landscape & small desktop (≤1280px) ── */
+        /* Tablet landscape & small desktop (≤1280px) */
         @media (max-width: 1280px) {
             .kpi-row     { grid-template-columns: repeat(2, 1fr); }
             .chart-row   { grid-template-columns: 1fr; }
@@ -676,7 +676,7 @@ $kategoriLabel = [
             .bottom-row  { grid-template-columns: 1fr 1fr; }
         }
 
-        /* ── Tablet portrait (≤1024px) ── */
+        /* Tablet portrait (≤1024px) */
         @media (max-width: 1024px) {
             .wb-right        { gap: 8px; }
             .wb-stat         { min-width: 80px; padding: 10px 14px; }
@@ -685,7 +685,7 @@ $kategoriLabel = [
             .card-progress-ring .ring-label { min-width: 24px; font-size: 0.68rem; }
         }
 
-        /* ── Tablet / large phone (≤900px) ── */
+        /*Tablet / large phone (≤900px) */
         @media (max-width: 900px) {
             .wb-right        { display: none; }
             .bottom-row      { grid-template-columns: 1fr; }
@@ -695,7 +695,7 @@ $kategoriLabel = [
             .dist-inner      { flex-direction: column; align-items: center; }
         }
 
-        /* ── Phone landscape / tablet small (≤768px) ── */
+        /*  Phone landscape / tablet small (≤768px) */
         @media (max-width: 768px) {
             .admin-content   { padding: 12px 12px 72px; }
 
@@ -1001,7 +1001,6 @@ $kategoriLabel = [
 
             </div>
 
-            <!-- ══ CHART ROW 2: Produksi Bulanan + Status Distribusi ══ -->
             <div class="chart-row-2">
 
                 <!-- Produksi Bulanan Line Chart -->
@@ -1078,7 +1077,6 @@ $kategoriLabel = [
 
             </div>
 
-            <!-- ══ PESANAN TERBARU TABLE ══ -->
             <div class="table-section">
                 <div class="table-header">
                     <div class="table-title">
@@ -1282,11 +1280,9 @@ $kategoriLabel = [
 </div>
 
 <script>
-// ════════════════════════════════════════════════════
-//  TEFA ADMIN DASHBOARD — Progress & Animation Engine
-// ════════════════════════════════════════════════════
 
-// ── SIDEBAR TOGGLE 
+//  TEFA ADMIN DASHBOARD — Progress & Animation Engine
+// SIDEBAR TOGGLE 
 const sidebarToggle  = document.getElementById('sidebarToggle');
 const sidebar        = document.getElementById('sidebar');
 const sidebarClose   = document.getElementById('sidebarClose');
@@ -1307,7 +1303,7 @@ if (sidebarToggle)  sidebarToggle.addEventListener('click',  openSidebar);
 if (sidebarClose)   sidebarClose.addEventListener('click',   closeSidebar);
 if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
 
-// ── SEARCH TABLE 
+//SEARCH TABLE 
 function filterTable() {
     const q = document.getElementById('searchInput').value.toLowerCase();
     document.querySelectorAll('#recentTable tbody tr').forEach(tr => {
@@ -1315,9 +1311,7 @@ function filterTable() {
     });
 }
 
-// ══════════════════════════════════════════════════════
 //  1. TOP PAGE-LOAD PROGRESS BAR
-// ══════════════════════════════════════════════════════
 (function() {
     const bar = document.getElementById('page-progress');
     if (!bar) return;
@@ -1350,9 +1344,7 @@ function filterTable() {
     });
 })();
 
-// ══════════════════════════════════════════════════════
 //  2. COUNT-UP ANIMATION
-// ══════════════════════════════════════════════════════
 function countUp(el, target, duration, format, prefix, suffix) {
     const start = 0;
     const startTime = performance.now();
@@ -1400,9 +1392,7 @@ function runCountUps(delay = 0) {
     });
 }
 
-// ══════════════════════════════════════════════════════
 //  3. PROGRESS RINGS (SVG) ANIMATION
-// ══════════════════════════════════════════════════════
 function animateRings(delay = 0) {
     document.querySelectorAll('.ring-fill[data-pct]').forEach((circle, i) => {
         const pct = parseFloat(circle.dataset.pct) || 0;
@@ -1414,9 +1404,7 @@ function animateRings(delay = 0) {
     });
 }
 
-// ══════════════════════════════════════════════════════
 //  4. SKELETON → CHART REVEAL (Staggered)
-// ══════════════════════════════════════════════════════
 const chartSequence = [
     { skel: 'skel-trx',    wrap: 'wrap-trx',    delay: 600,  build: buildTrxChart },
     { skel: 'skel-target', wrap: 'wrap-target',  delay: 1000, build: buildTargetChart },
@@ -1461,10 +1449,8 @@ function fmtMonth(ym) {
     return d.toLocaleString('id-ID', { month: 'short', year: '2-digit' });
 }
 
-// ══════════════════════════════════════════════════════
-//  CHART BUILDERS
-// ══════════════════════════════════════════════════════
 
+//  CHART BUILDERS
 function buildTrxChart() {
     const ctx = document.getElementById('chartTrxBar');
     if (!ctx) return;
@@ -1665,9 +1651,7 @@ function buildDistChart() {
     });
 }
 
-// ══════════════════════════════════════════════════════
 //  KICK OFF ALL ANIMATIONS (sequential)
-// ══════════════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', () => {
 
     runCountUps(200);

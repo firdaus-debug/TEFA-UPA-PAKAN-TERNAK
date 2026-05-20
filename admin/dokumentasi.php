@@ -1,9 +1,4 @@
 <?php
-/**
- * Galeri & Dokumentasi Kegiatan
- * Fitur: Upload foto kegiatan, produksi, transaksi, dan lainnya
- * Admin dapat mengelola galeri foto sebagai arsip visual kegiatan UPA
- */
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireAdmin();
@@ -55,7 +50,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'hapus' && !empty($_GET['id'])
     exit;
 }
 
-// ── Filter Kategori ───────────────────────────────────────────────
+// ── Filter Kategori 
 $filterKat = $_GET['kat'] ?? '';
 $where     = $filterKat ? "WHERE d.kategori = " . $pdo->quote($filterKat) : '';
 

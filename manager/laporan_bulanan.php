@@ -1,9 +1,5 @@
 <?php
-// ========================================
-// LAPORAN BULANAN - READ ONLY (MANAGER)
-// Manager hanya bisa MELIHAT laporan yang dibuat admin
-// ========================================
-require_once '../config/database.php';
+// LAPORAN BULANAN 
 require_once '../config/auth.php';
 requireManager();
 
@@ -38,11 +34,11 @@ $namaBulan = [
     7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'
 ];
 
-// ── Filter tahun ─────────────────────────────────────────
+// ── Filter tahun 
 $filterTahun = (int)($_GET['tahun'] ?? 0);
 $yearWhere   = $filterTahun ? "AND lb.tahun = $filterTahun" : '';
 
-// ── Ambil semua laporan ───────────────────────────────────
+// ── Ambil semua laporan 
 $semuaLaporan = $pdo->query("
     SELECT lb.*, u.nama AS nama_pembuat
     FROM laporan_bulanan lb
@@ -51,10 +47,10 @@ $semuaLaporan = $pdo->query("
     ORDER BY lb.tahun DESC, lb.bulan DESC
 ")->fetchAll();
 
-// ── Ambil daftar tahun tersedia untuk filter ──────────────
+// ── Ambil daftar tahun tersedia untuk filter 
 $daftarTahun = $pdo->query("SELECT DISTINCT tahun FROM laporan_bulanan ORDER BY tahun DESC")->fetchAll(PDO::FETCH_COLUMN);
 
-// ── Detail laporan ────────────────────────────────────────
+// ── Detail laporan 
 $laporanDetail = null;
 $listTransaksi  = [];
 if ($action === 'detail' && $id) {
@@ -80,7 +76,7 @@ if ($action === 'detail' && $id) {
     }
 }
 
-// ── Hitung ringkasan total keseluruhan ───────────────────
+// ── Hitung ringkasan total keseluruhan 
 $totalPendapatanAll = array_sum(array_column($semuaLaporan, 'total_pendapatan'));
 $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
 ?>
@@ -94,7 +90,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="manager-style.css">
     <style>
-    /* ── Breadcrumb ─────────────────────────────── */
+    /* ── Breadcrumb  */
     .breadcrumb {
         display: flex; align-items: center; gap: 8px;
         font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px;
@@ -102,7 +98,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     .breadcrumb a { color: #0284c7; text-decoration: none; }
     .breadcrumb a:hover { text-decoration: underline; }
 
-    /* ── Read-only badge ─────────────────────────── */
+    /* ── Read-only badge  */
     .badge-read-only {
         background: linear-gradient(135deg,#e0f2fe,#bae6fd);
         color: #0369a1; font-size: 0.72rem; font-weight: 700;
@@ -110,7 +106,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
         display: inline-flex; align-items: center; gap: 5px;
     }
 
-    /* ── Info banner ─────────────────────────────── */
+    /* ── Info banner  */
     .info-banner {
         background: linear-gradient(135deg, #eff6ff, #dbeafe);
         border: 1px solid #bfdbfe; border-radius: 12px;
@@ -121,7 +117,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     }
     .info-banner i { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
 
-    /* ── Summary top cards ──────────────────────── */
+    /* ── Summary top cards  */
     .summary-top {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -143,7 +139,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     .summary-card.blue  .sc-value { color:#3b82f6; }
     .summary-card.amber .sc-value { color:#f59e0b; }
 
-    /* ── Filter bar ──────────────────────────────── */
+    /* ── Filter bar  */
     .filter-section {
         display: flex; align-items: center; gap: 12px;
         flex-wrap: wrap; margin-bottom: 20px;
@@ -159,7 +155,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     }
     .filter-section select:focus { border-color: #0284c7; }
 
-    /* ── Laporan cards grid ──────────────────────── */
+    /* ── Laporan cards grid  */
     .laporan-cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -199,7 +195,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
         font-size: 0.72rem; color: #94a3b8; display: flex; align-items: center; gap: 5px;
     }
 
-    /* ── Detail view ────────────────────────────── */
+    /* ── Detail view  */
     .detail-summary-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -221,7 +217,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     .detail-card.amber  .dc-value { color:#f59e0b; }
     .detail-card.red    .dc-value { color:#ef4444; }
 
-    /* ── Empty state ────────────────────────────── */
+    /* ── Empty state  */
     .empty-state-full {
         text-align: center; padding: 60px 20px;
         color: #94a3b8;
@@ -230,7 +226,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
     .empty-state-full p { font-size: 0.95rem; }
     .empty-state-full .hint { font-size: 0.82rem; color: #b0bec5; margin-top: 6px; }
 
-    /* ── Print ──────────────────────────────────── */
+    /* ── Print */
     @media print {
         .sidebar, .topbar, .no-print { display:none!important; }
         .admin-main { margin-left:0!important; }
@@ -250,7 +246,7 @@ $totalTrxAll        = array_sum(array_column($semuaLaporan, 'total_transaksi'));
         <div class="admin-content">
 
         <?php if ($action === 'detail' && $laporanDetail): ?>
-        <!-- ═══════════════════ HALAMAN DETAIL ═══════════════════ -->
+        <!-- HALAMAN DETAIL -->
 
         <div class="no-print">
             <div class="breadcrumb">

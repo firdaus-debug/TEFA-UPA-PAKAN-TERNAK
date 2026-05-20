@@ -188,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Banner kiri -->
         <div class="register-banner">
             <div class="banner-icon">
-                <img src="/images/UPA LOGO.png" alt="Logo UPA" onerror="this.style.display='none'">
+                <img src="images/UPA LOGO.png" alt="Logo UPA" onerror="this.style.display='none'">
             </div>
             <h1 class="banner-title">Daftar ke <span>TEFA</span></h1>
             <p class="banner-desc">Buat akun untuk mengakses layanan TEFA Pakan Ternak Politeknik Negeri Jember</p>

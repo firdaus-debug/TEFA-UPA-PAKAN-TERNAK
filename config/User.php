@@ -1,8 +1,5 @@
 <?php
-/**
- * Class User — mengelola semua operasi database untuk tabel 'users'.
- * Semua query pakai prepared statement supaya aman dari SQL Injection.
- */
+
 class User
 {
     // Koneksi PDO yang dipakai untuk semua query
@@ -103,36 +100,28 @@ class User
         return $stmt->execute($values);
     }
 
-    // Ganti password user, di-hash dulu sebelum disimpan
+    // Ganti password user
     public function updatePassword(int $id, string $newPassword): bool
     {
         $hash = password_hash($newPassword, PASSWORD_DEFAULT);
         $stmt = $this->pdo->prepare("UPDATE users SET password = ? WHERE id = ?");
         return $stmt->execute([$hash, $id]);
     }
-
-    // Hapus user dari database berdasarkan ID
     public function delete(int $id): bool
     {
         $stmt = $this->pdo->prepare("DELETE FROM users WHERE id = ?");
         return $stmt->execute([$id]);
     }
-
-    // Verifikasi password saat login dengan mencocokkan input ke hash di database
     public function verifyPassword(string $password, string $hash): bool
     {
         return password_verify($password, $hash);
     }
-
-    // Cek apakah email sudah dipakai, bisa kecualikan satu ID (untuk edit profil)
     public function emailExists(string $email, int $excludeId = 0): bool
     {
         $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = ? AND id != ?");
         $stmt->execute([$email, $excludeId]);
         return (bool) $stmt->fetch();
     }
-
-    // Simpan log aktivitas login user ke tabel login_activity
     public function recordLogin(int $userId, string $ip = '', string $userAgent = ''): void
     {
         $stmt = $this->pdo->prepare("
@@ -141,11 +130,9 @@ class User
         ");
         $stmt->execute([$userId, $ip, $userAgent]);
 
-        // Update kolom last_login di tabel users juga
         $this->pdo->prepare("UPDATE users SET last_login = NOW() WHERE id = ?")->execute([$userId]);
     }
 
-    // Ambil riwayat login terbaru untuk ditampilkan di panel admin
     public function getRecentActivity(int $limit = 20): array
     {
         $stmt = $this->pdo->prepare("

@@ -20,7 +20,7 @@ $activePage = 'home';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" type="text/css" href="../style.css?v=<?= time() ?>">
     <style>
-    /* ========== LOADING SCREEN ========== */
+    /*  LOADING SCREEN  */
     .loading-screen {
         position: fixed; inset: 0; z-index: 9999;
         background: linear-gradient(135deg, #064e47 0%, #0c8a7c 50%, #2fb5a0 100%);
@@ -86,7 +86,7 @@ $activePage = 'home';
 </head>
 <body>
 
-    <!-- ======== LOADING SCREEN ======== -->
+    <!-- LOADING SCREEN -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-logo">
             <img src="/images/UPA LOGO.png" alt="Logo UPA">
@@ -95,10 +95,10 @@ $activePage = 'home';
         <div class="loading-text">Loading TEFA UPA System...</div>
     </div>
 
-    <!-- ======== NAVBAR ======== -->
+    <!--NAVBAR  -->
     <?php include 'navbar.php'; ?>
 
-    <!-- ======== HERO ======== -->
+    <!--  HERO -->
     <section class="hero" id="hero">
         <div class="hero-overlay"></div>
         <div class="hero-particles" id="particles"></div>
@@ -117,7 +117,7 @@ $activePage = 'home';
         <div class="hero-scroll"><a href="#fitur"><div class="mouse"><div class="wheel"></div></div><span>Scroll ke bawah</span></a></div>
     </section>
 
-    <!-- ======== FITUR ICONS ======== -->
+    <!-- FITUR ICONS  -->
     <section class="features" id="fitur">
         <div class="container">
             <div class="features-grid">
@@ -140,7 +140,7 @@ $activePage = 'home';
         </div>
     </section>
 
-    <!-- ======== STRUKTUR & PROFIL TIM ======== -->
+    <!--  STRUKTUR & PROFIL TIM  -->
     <section class="organization" id="struktur">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
@@ -177,7 +177,7 @@ $activePage = 'home';
         </div>
     </section>
 
-    <!-- ======== TENTANG KAMI ======== -->
+    <!-- TENTANG KAMI  -->
     <section class="about" id="tentang">
         <div class="container">
             <div class="about-wrapper">

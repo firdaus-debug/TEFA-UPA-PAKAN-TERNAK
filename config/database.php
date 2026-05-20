@@ -2,31 +2,23 @@
 
 class Database
 {
-    // Simpan satu instance class ini supaya tidak bikin koneksi berulang
+
     private static ?Database $instance = null;
-
-    // Objek PDO yang dipakai untuk semua query
     private PDO $connection;
-
-    // Konfigurasi koneksi — sesuaikan dengan pengaturan XAMPP kamu
     private string $host     = '127.0.0.1';
     private string $port     = '3306';
     private string $dbname   = 'tefa_upa';
     private string $username = 'root';
     private string $password = '';
-
-    // Constructor private supaya class ini tidak bisa di-new dari luar
     private function __construct()
     {
         $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->dbname};charset=utf8mb4;connect_timeout=5";
         try {
-            // Buat koneksi PDO dengan mode error exception supaya mudah di-debug
             $this->connection = new PDO($dsn, $this->username, $this->password, [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
         } catch (PDOException $e) {
-            // Tampilkan pesan error yang mudah dipahami kalau koneksi gagal
             die("
             <div style='font-family:Arial,sans-serif;background:#fee2e2;color:#991b1b;
                         padding:24px;margin:30px auto;max-width:600px;
@@ -54,8 +46,6 @@ class Database
             ");
         }
     }
-
-    // Kembalikan instance yang sudah ada, kalau belum ada buat dulu
     public static function getInstance(): Database
     {
         if (self::$instance === null) {
@@ -63,17 +53,11 @@ class Database
         }
         return self::$instance;
     }
-
-    // Kembalikan objek koneksi PDO untuk dipakai di file lain
     public function getConnection(): PDO
     {
         return $this->connection;
     }
-
-    // Blokir clone dan unserialize supaya tetap Singleton
     private function __clone() {}
     public function __wakeup(): void {}
 }
-
-// Buat variabel $pdo global yang langsung bisa dipakai di semua halaman
 $pdo = Database::getInstance()->getConnection();

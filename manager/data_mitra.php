@@ -4,7 +4,6 @@ require_once '../config/auth.php';
 requireManager();
 
 /** @var PDO $pdo */
-// Data mitra dari DB — duplikat sudah dibersihkan otomatis oleh halaman admin
 $mitra = $pdo->query("SELECT * FROM mitra ORDER BY status DESC, nama_kelompok ASC")->fetchAll();
 $totalAktif    = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='aktif'")->fetchColumn();
 $totalNonaktif = $pdo->query("SELECT COUNT(*) FROM mitra WHERE status='nonaktif'")->fetchColumn();

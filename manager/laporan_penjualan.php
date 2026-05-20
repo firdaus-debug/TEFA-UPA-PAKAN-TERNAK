@@ -1,8 +1,5 @@
 <?php
-// ========================================
 // LAPORAN PENJUALAN - READ ONLY
-// Manager hanya bisa melihat data transaksi
-// ========================================
 require_once '../config/database.php';
 require_once '../config/auth.php';
 requireManager();

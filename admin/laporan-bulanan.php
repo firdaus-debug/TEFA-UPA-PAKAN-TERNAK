@@ -12,7 +12,7 @@ $id = $_GET['id'] ?? null;
 $msg = $_SESSION['msg'] ?? null;
 unset($_SESSION['msg']);
 
-// ── Pastikan tabel ada ──────────────────────────────────────────
+// ── Pastikan tabel ada 
 $pdo->exec("
     CREATE TABLE IF NOT EXISTS laporan_bulanan (
         id              INT AUTO_INCREMENT PRIMARY KEY,
@@ -31,13 +31,11 @@ $pdo->exec("
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 ");
 
-// ── Nama bulan Indonesia ─────────────────────────────────────────
 $namaBulan = [
     1=>'Januari',2=>'Februari',3=>'Maret',4=>'April',5=>'Mei',6=>'Juni',
     7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'
 ];
 
-// ── Handle POST: Buat/Update Laporan ────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'buat') {
     $bulan   = (int)$_POST['bulan'];
     $tahun   = (int)$_POST['tahun'];
@@ -100,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'buat') {
     exit;
 }
 
-// ── Handle: Hapus Laporan ────────────────────────────────────────
+// ── Handle: Hapus Laporan 
 if ($action === 'hapus' && $id) {
     $pdo->prepare("DELETE FROM laporan_bulanan WHERE id=?")->execute([$id]);
     $_SESSION['msg'] = ['type'=>'success','text'=>'Laporan berhasil dihapus.'];
@@ -108,7 +106,7 @@ if ($action === 'hapus' && $id) {
     exit;
 }
 
-// ── Ambil data untuk halaman detail ─────────────────────────────
+// ── Ambil data untuk halaman detail 
 $laporanDetail = null;
 $listTransaksi  = [];
 if ($action === 'detail' && $id) {
@@ -127,7 +125,7 @@ if ($action === 'detail' && $id) {
     }
 }
 
-// ── Daftar semua laporan ─────────────────────────────────────────
+// ── Daftar semua laporan 
 $semuaLaporan = $pdo->query("
     SELECT lb.*, u.nama as nama_pembuat
     FROM laporan_bulanan lb
@@ -135,7 +133,7 @@ $semuaLaporan = $pdo->query("
     ORDER BY lb.tahun DESC, lb.bulan DESC
 ")->fetchAll();
 
-// ── Preview data untuk form buat ─────────────────────────────────
+// ── Preview data untuk form buat 
 $preview = null;
 $pBulan  = (int)($_GET['prev_bulan'] ?? date('n'));
 $pTahun  = (int)($_GET['prev_tahun'] ?? date('Y'));
@@ -152,7 +150,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     $stmt->execute([$pBulan, $pTahun]);
     $preview = $stmt->fetch();
 
-    // ── Respons AJAX: kembalikan JSON jika diminta ──────────────────
+    // ── Respons AJAX: kembalikan JSON jika diminta
     if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         $cekAjax = $pdo->prepare("SELECT id FROM laporan_bulanan WHERE bulan=? AND tahun=?");
         $cekAjax->execute([$pBulan, $pTahun]);
@@ -178,7 +176,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="admin-style.css">
     <style>
-    /* ── Summary cards ──────────────────────────────────── */
+    /* ── Summary cards */
     .summary-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -208,7 +206,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .summary-card.amber  .sc-value { color:#f59e0b; }
     .summary-card.red    .sc-value { color:#ef4444; }
 
-    /* ── Preview box ────────────────────────────────────── */
+    /* ── Preview box */
     .preview-box {
         background: linear-gradient(135deg, #e8f5f3, #d1fae5);
         border: 2px solid #0e9f8e;
@@ -224,7 +222,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .preview-stat .ps-val  { font-size:1.2rem; font-weight:800; color:#0e9f8e; }
     .preview-stat .ps-label{ font-size:0.75rem; color:#657d86; }
 
-    /* ── Laporan list cards ──────────────────────────────── */
+    /* ── Laporan list cards */
     .laporan-cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -263,10 +261,10 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .btn-hapus  { padding:8px 12px; border-radius:8px; background:#fee2e2; color:#dc2626; font-size:0.82rem; font-weight:600; transition:all 0.2s; border:none; cursor:pointer; }
     .btn-hapus:hover   { background:#dc2626; color:#fff; }
 
-    /* ── Form card wide ─────────────────────────────────── */
+    /* ── Form card wide */
     .form-card-wide { max-width: 900px; }
 
-    /* ── Step indicator ─────────────────────────────────── */
+    /* ── Step indicator */
     .step-indicator {
         display: flex;
         align-items: center;
@@ -310,7 +308,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .step-text .st-sub   { font-size: 0.7rem; color: #94a3b8; }
     .step-item.active .step-text .st-title { color: #0e9f8e; }
 
-    /* ── Info banner ────────────────────────────────────── */
+    /* ── Info banner */
     .info-banner {
         background: linear-gradient(135deg, #eff6ff, #dbeafe);
         border: 1px solid #bfdbfe;
@@ -327,7 +325,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .info-banner i { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
     .info-banner strong { color: #1d4ed8; }
 
-    /* ── Existing laporan warning ───────────────────────── */
+    /* ── Existing laporan warning */
     .existing-warning {
         background: linear-gradient(135deg, #fffbeb, #fef3c7);
         border: 1px solid #fcd34d;
@@ -345,7 +343,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     .existing-warning i { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; color: #d97706; }
     .existing-warning strong { color: #b45309; }
 
-    /* ── Field help text ────────────────────────────────── */
+    /* ── Field help text  */
     .field-help {
         font-size: 0.75rem;
         color: #94a3b8;
@@ -356,7 +354,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
     }
     .field-help i { color: #cbd5e1; }
 
-    /* ── Preview box ────────────────────────────────────── */
+    /* ── Preview box  */
     .preview-box {
         background: linear-gradient(135deg, #ecfdf5, #d1fae5);
         border: 2px solid #0e9f8e;
@@ -398,7 +396,7 @@ if ($action === 'buat' && isset($_GET['prev_bulan']) && isset($_GET['prev_tahun'
         display: flex; align-items: center; gap: 6px;
     }
 
-    /* ── Preview loading state ──────────────────────────── */
+    /* ── Preview loading state */
     .preview-loading {
         background: #f8fafc;
         border: 2px dashed #e2e8f0;

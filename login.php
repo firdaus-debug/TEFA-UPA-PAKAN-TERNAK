@@ -256,7 +256,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="login-wrapper">
         <div class="login-banner">
-            <div class="banner-icon"><img src="/images/UPA LOGO.png"alt="LOGO UPA"></div>
+            <div class="banner-icon"><img src="images/UPA LOGO.png" alt="LOGO UPA"></div>
             <h1 class="banner-title">TEFA <span>Pakan Ternak</span></h1>
             <p class="banner-desc">Sistem Informasi Teaching Factory Pakan Ternak Politeknik Negeri Jember</p>
             <div class="banner-features">
